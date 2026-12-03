@@ -172,7 +172,9 @@ An `Npc` is a person or creature from the game. It has the same `Transform`, `Vi
 
 * `RefId`, the reference the game knows it by;
 * `SpawnerRefId`, set when it came from a spawner (see [Spawning](spawning.md));
-* its AI state, and a queue of orders the server can give it (see [AI](ai.md)).
+* its AI state, and a queue of orders the server can give it (see [AI](ai.md));
+* `Rider` and `RiderRefId`, who rides it, and `Mode`, how the engine moves it (see
+  [Horses and mounts](horses-and-mounts.md)).
 
 NPCs have no appearance, attributes or activity flags in the SDK.
 
@@ -182,7 +184,9 @@ deletes it when the summon ends. On top of everything an `Npc` has, it carries `
 A `ServerSummon` converts to an `Npc` wherever one is asked for.
 
 Each NPC is simulated by one player's game, usually the master client of the cell it is in. That game moves it,
-fights with it and reports its values; everyone else sees a copy.
+fights with it and reports its values; everyone else sees a copy. An NPC that walks off where no player can see it
+goes on living, run by one player's game; see [AI](ai.md#npcs-out-of-sight). To know when another game takes an NPC
+over, see [Horses and mounts](horses-and-mounts.md#who-rides-and-who-runs-the-horse).
 
 ### Who changes what
 
@@ -285,8 +289,9 @@ the server's own interface, not the client's `IPlayers` above, and you ask for i
 | --- | --- |
 | `Kick(playerId)` | Disconnects the player at once. They cannot rejoin until they restart the game. |
 | `GetReadyMId(playerId)` | The id of the player's ReadyM account, or `null` if the server has not seen them since it started. |
-| `InArea(areaId)` | The players in an area. |
-| `InCell(fullCellId)` | The players who have a cell loaded. |
+| `GetCurrentArea(playerId)` | The area the player stands in, as a `FullAreaId`, or `null` while they are in none. |
+| `InArea(fullAreaId)` | The players in one [dimension](dimensions.md)'s copy of an area. `InArea(areaId)` counts every dimension. |
+| `InCell(fullCellId)` | The players who have one dimension's copy of a cell loaded. `InCell(areaId, cellId)` counts every dimension. |
 
 A `PlayerId` is only good for one connection. The account id stays the same across reconnects, server restarts and
 servers, so key anything you keep on disk by it:
@@ -313,6 +318,74 @@ public sealed partial class Visits(IPlayers players)
 
 To run code when a player connects or leaves, see [Server events](server-events.md).
 
+### Moving players {#moving-players}
+
+The server moves a player with a
+[`PlayerTeleportEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.PlayerTeleportEvent.md):
+the `Player`, the `Area` to go to, a `Position` and a `Rotation` (the yaw), in the units of `Transform`. The area can
+be an interior or an exterior world space, near or far. Every move goes through a loading screen, as a load door does,
+and a move asked for during a load runs after it.
+
+A spawn point is where a character starts after every load of the world: joining the server, a rebirth, a
+[dimension](dimensions.md) change, and a world reload. Without one, a character starts where the world save
+OblivionMP ships with puts it. Ask for
+[`SpawnPoints`](../../../api-reference/OblivionMP.SDK.Serverside.World/OblivionMP.SDK.Serverside.World.SpawnPoints.md)
+in a constructor: `Set(main, spawnPoint)` gives a character one, `Set(main, null)` takes it away, and `Get(main)` reads
+it. A spawn point is saved with the character. It applies from the next load and never moves the character now, so
+raise a `PlayerTeleportEvent` as well to move them straight away.
+
+This pair of handlers gives each player a home they can set and go back to:
+
+```csharp title="MyMod.Server/RpcHandlers.cs"
+using OblivionMP.SDK.Common;
+using OblivionMP.SDK.Common.Archetypes;
+using OblivionMP.SDK.Common.Events;
+using OblivionMP.SDK.Serverside.World;
+using ReadyM.Relay.Server.Sdk.Rpc;
+using ReadyM.SDK.Archetypes.Core;
+using ReadyM.SDK.Attributes;
+using ReadyM.SDK.Events;
+using ReadyM.SDK.Server.Entities;
+
+namespace MyMod.Server;
+
+// SetHome and GoHome are [ClientToServer] contracts with no parameters.
+[RpcHandlersFor(typeof(RpcContracts))]
+public sealed partial class RpcHandlers(IEntities entities, SpawnPoints spawnPoints, INetworkedEvents events)
+{
+    // Where the player stands becomes their home: they start there after a rebirth or when they join again.
+    partial void OnSetHome(RpcContext context)
+    {
+        if (entities.TryLookup(context.Sender, out MainCharacter main) && entities.TryGetScope(main, out Area area))
+            spawnPoints.Set(main, new SpawnPoint(area.FullAreaId.Area, main.Position, main.Rotation));
+    }
+
+    // Takes the player home now.
+    partial void OnGoHome(RpcContext context)
+    {
+        if (!entities.TryLookup(context.Sender, out MainCharacter main)
+            || spawnPoints.Get(main) is not { } home
+            || !entities.TryLookup(context.Sender, out Player player))
+            return;
+
+        events.Raise(new PlayerTeleportEvent
+        {
+            Player = player,
+            Area = home.Area,
+            Position = home.Position,
+            Rotation = home.Rotation,
+        });
+    }
+}
+```
+
+An `AreaId` comes from an area the server has (`area.FullAreaId.Area`), or from `OblivionAreaIds`:
+`BuildInterior(cellRefId)` for an interior and `BuildExterior(worldSpaceEditorId)` for a world space.
+
+A [`WorldReloadEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.WorldReloadEvent.md)
+asks a player's game to load its world again, which also applies the character's spawn point. The SDK raises it
+itself when a dimension change needs one.
+
 ## Related diagnostics
 
 | Id | What it means | How to fix it |
@@ -327,6 +400,11 @@ To run code when a player connects or leaves, see [Server events](server-events.
 * [ServerSummon](../../../api-reference/OblivionMP.SDK.Common.Archetypes/OblivionMP.SDK.Common.Archetypes.ServerSummon.md)
 * [Character](../../../api-reference/OblivionMP.SDK.Common.Archetypes/OblivionMP.SDK.Common.Archetypes.Character.md)
 * [Player](../../../api-reference/ReadyM.SDK.Archetypes.Core/ReadyM.SDK.Archetypes.Core.Player.md)
+* [PlayerTeleportEvent](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.PlayerTeleportEvent.md),
+  [WorldReloadEvent](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.WorldReloadEvent.md)
+* [SpawnPoints](../../../api-reference/OblivionMP.SDK.Serverside.World/OblivionMP.SDK.Serverside.World.SpawnPoints.md),
+  [SpawnPoint](../../../api-reference/OblivionMP.SDK.Common/OblivionMP.SDK.Common.SpawnPoint.md)
+* [OblivionAreaIds](../../../api-reference/ReadyM.Relay.Common.Oblivion/ReadyM.Relay.Common.Oblivion.OblivionAreaIds.md)
 * [NicknameMixin](../../../api-reference/OblivionMP.SDK.Common.Archetypes.Mixins/OblivionMP.SDK.Common.Archetypes.Mixins.NicknameMixin.md)
 * [Transform](../../../api-reference/OblivionMP.SDK.Common.Archetypes.Mixins/OblivionMP.SDK.Common.Archetypes.Mixins.Transform.md)
 * [Vitals](../../../api-reference/OblivionMP.SDK.Common.Archetypes.Mixins/OblivionMP.SDK.Common.Archetypes.Mixins.Vitals.md)

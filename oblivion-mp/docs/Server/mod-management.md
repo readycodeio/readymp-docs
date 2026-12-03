@@ -50,7 +50,7 @@ Every mod needs a `manifest.json` at the root of its folder. It is what makes th
   "dependencies": [
     {
       "uniqueId": "OblivionMP.SDK",
-      "minimumVersion": "1.2.0"
+      "minimumVersion": "1.3.0"
     }
   ]
 }
@@ -112,9 +112,9 @@ Mods can ship JSON config files on either side, and you can edit them in place o
 
 Edit a config file and restart the server. For how to write a mod that reads its own config, see [Mod entry and config](../Modding/Getting-started/mod-entry-and-config.md#config-files).
 
-The seed loader that comes with the server ships one. `mods/OblivionMp.SeedLoader/server/config.json` sets when the
-game's scheduled doors unlock and lock, or turns the schedule off: see [the seed loader's
-settings](../Modding/Advanced/world-seeding.md#seed-loader-settings).
+The SDK mod that comes with the server ships two, `mods/OblivionMp.Sdk/server/config.json` and
+`mods/OblivionMp.Sdk/client/config.json`, which turn waiting and sleeping back on: see [Time, weather and
+session](../Modding/Game/time-weather-session.md#waiting-and-sleeping).
 
 ## Security
 

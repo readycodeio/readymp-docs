@@ -54,7 +54,7 @@ Every time you join, the game first loads the world save that OblivionMP ships w
 character on top of it. Whatever the server does not keep comes from that world save instead:
 
 * **Where you stand.** Your position is not saved. Every time you join, you start at the world save's starting spot,
-  not where you left.
+  not where you left, unless the server's mods give you a spawn point of your own.
 * **Custom spells.** Spells you made at a spellmaking altar are lost when you leave.
 * **A custom class.** A class you make yourself in the class menu is not kept. The standard classes are.
 * **Changes made outside the character menus.** A change to your name, race, sex, class or birthsign is only kept when

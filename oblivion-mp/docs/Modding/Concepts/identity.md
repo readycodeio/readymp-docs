@@ -51,7 +51,7 @@ public sealed partial class RpcHandlers(IEntities entities)
             || main.ParentCellKind == ParentCellKind.Unknown)
             return;
 
-        FullCellId cell = main.As<ParentCell>().ToFullCellId(area.AreaId);
+        FullCellId cell = main.As<ParentCell>().ToFullCellId(area.FullAreaId);
         SendWhereAmI(sender, cell);
     }
 }
@@ -81,9 +81,11 @@ public sealed partial class RpcHandlers(ILogger logger)
 | Type | Names | Lasts | Namespace |
 | --- | --- | --- | --- |
 | `PlayerId` | One connected player. | One connection. A player who reconnects gets a new one. | `ReadyM.Api.Idents` |
+| `DimensionId` | A [dimension](../Game/dimensions.md): one copy of the world. | `DimensionId.Main` and a persistent dimension: for good. Any other: one server run. | `ReadyM.Api.Idents` |
 | `AreaId` | An area: an exterior world space, or one interior. | Every session, on the same game version. | `ReadyM.Api.Idents` |
+| `FullAreaId` | An area in one dimension: a `DimensionId` and an `AreaId` together. | As long as its dimension's id. | `ReadyM.Api.Idents` |
 | `CellId` | A cell within its area. | Every session, on the same game version. | `ReadyM.Api.Idents` |
-| `FullCellId` | A cell anywhere: an `AreaId` and a `CellId` together. | Every session, on the same game version. | `ReadyM.Api.Idents` |
+| `FullCellId` | A cell anywhere: a `DimensionId`, an `AreaId` and a `CellId` together. | As long as its dimension's id. | `ReadyM.Api.Idents` |
 | `FormId` | A record in the game's data files: an item, an NPC, a spell, a weather. | Every session, as long as everyone runs the same game files. | `ReadyM.Relay.Common.Oblivion` |
 | `NetworkFormId` | A form every client can resolve, including forms the game creates while it runs. | A game-file form: every session. A form made at runtime: one session. | `ReadyM.Relay.Common.Oblivion.ECS.Values` |
 | `FormType` | What kind of record a form is. | Fixed. | `ReadyM.Relay.Common.Oblivion.ECS.Values` |
@@ -117,29 +119,34 @@ use their account id from `IPlayers.GetReadyMId` on the server, as shown in
 [Players and characters](../Game/players-and-characters.md).
 :::
 
-### Places: `AreaId`, `CellId` and `FullCellId`
+### Places: `DimensionId`, `AreaId`, `CellId` and their full ids
 
 OblivionMP divides the world in two levels. An **area** is an exterior world space such as Tamriel, or a single
-interior. A **cell** is a piece of an area: one grid square of an exterior, or, for an interior, the whole of it. A
-`CellId` is only unique within its area, so a cell anywhere in the world is a `FullCellId`, the pair of both.
+interior. A **cell** is a piece of an area: one grid square of an exterior, or, for an interior, the whole of it. On
+top of that, a server can run several copies of the world, its [dimensions](../Game/dimensions.md), and each has its
+own copy of an area. So an `AreaId` names an area in the game's terms, and a `FullAreaId` names one dimension's copy of
+it. A `CellId` is only unique within its area, so a cell anywhere on the server is a `FullCellId`: dimension, area and
+cell together.
 
-You get them from the [scope shapes](scopes.md): `area.AreaId` on an `Area`, `cell.FullCellId` on a `Cell`. To go the
-other way, look the scope up: `entities.TryLookup(areaId, out Area area)` and `entities.TryLookup(fullCellId, out Cell
-cell)`. These only succeed while the area or cell exists, which is while a player is there (or something keeps it
-alive, see [Scopes](scopes.md)).
+You get them from the [scope shapes](scopes.md): `area.FullAreaId` on an `Area`, `cell.FullCellId` on a `Cell`. To go
+the other way, look the scope up: `entities.TryLookup(fullAreaId, out Area area)` and `entities.TryLookup(fullCellId,
+out Cell cell)`. These only succeed while the area or cell is in memory, which is while a player is there (see
+[Scopes](scopes.md)).
 
 | To get | Write |
 | --- | --- |
-| A `FullCellId` from its parts | `new FullCellId(areaId, cellId)` |
-| The parts of a `FullCellId` | `cell.AreaId`, `cell.CellId` |
+| An area in the main dimension | `FullAreaId.InMain(areaId)` |
+| A `FullCellId` from its parts | `new FullCellId(fullAreaId, cellId)`, or `new FullCellId(dimensionId, areaId, cellId)` |
+| The parts of a `FullCellId` | `cell.Area` (the `FullAreaId`), `cell.Dimension`, `cell.AreaId`, `cell.CellId` |
+| The parts of a `FullAreaId` | `area.Dimension`, `area.Area` |
 | The cell id of an interior | `OblivionCellIds.Interior` |
 | The cell id of an exterior grid square | `OblivionCellIds.Exterior(x, y)` |
-| A character's cell, on the server | `main.As<ParentCell>().ToFullCellId(areaId)`, as in the example ([World and cells](../Game/world-and-cells.md)) |
+| A character's cell, on the server | `main.As<ParentCell>().ToFullCellId(fullAreaId)`, as in the example ([World and cells](../Game/world-and-cells.md)) |
 | The text inside an `AreaId` or `CellId` | `ToManaged()`, for logs |
 
-`AreaId.Invalid` and `CellId.Invalid` are the empty values. `AreaId` and `CellId` also have constructors that take a
-string, but the text format is the SDK's business and may change with a game update: compare ids you got from shapes
-rather than building area ids from text.
+`AreaId.Invalid`, `CellId.Invalid` and `DimensionId.Invalid` are the empty values. `AreaId` and `CellId` also have
+constructors that take a string, but the text format is the SDK's business and may change with a game update: compare
+ids you got from shapes rather than building area ids from text.
 
 ### Forms: `FormId`, `NetworkFormId` and `FormType`
 
@@ -177,7 +184,7 @@ if (what.FormId == new FormId(0x0000000F))
 
 `FormType` is the kind of record a form is: `Weapon`, `Armor`, `NPC`, `Creature`, `Container`, `Spell` and so on,
 following the record types of Oblivion's data files. The server's game data uses it, for example `Kind` on
-`LeveledListItem` and `BaseContainerItem` entries. 1.2.0 has no call that tells you the `FormType` of an arbitrary
+`LeveledListItem` and `BaseContainerItem` entries. 1.3.0 has no call that tells you the `FormType` of an arbitrary
 `FormId`.
 
 ### Compact numbers for your own messages
@@ -204,7 +211,9 @@ partial void OnPickSlot(RpcContext context, VarUInt slot)
 ## Reference
 
 * [PlayerId](../../../api-reference/ReadyM.Api.Idents/ReadyM.Api.Idents.PlayerId.md)
-* [AreaId](../../../api-reference/ReadyM.Api.Idents/ReadyM.Api.Idents.AreaId.md)
+* [DimensionId](../../../api-reference/ReadyM.Api.Idents/ReadyM.Api.Idents.DimensionId.md)
+* [AreaId](../../../api-reference/ReadyM.Api.Idents/ReadyM.Api.Idents.AreaId.md),
+  [FullAreaId](../../../api-reference/ReadyM.Api.Idents/ReadyM.Api.Idents.FullAreaId.md)
 * [CellId](../../../api-reference/ReadyM.Api.Idents/ReadyM.Api.Idents.CellId.md)
 * [FullCellId](../../../api-reference/ReadyM.Api.Idents/ReadyM.Api.Idents.FullCellId.md)
 * [OblivionCellIds](../../../api-reference/ReadyM.Relay.Common.Oblivion/ReadyM.Relay.Common.Oblivion.OblivionCellIds.md)

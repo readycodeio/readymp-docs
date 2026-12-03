@@ -104,6 +104,10 @@ Each package uses the target, the location and the radius the way the game's own
 Finished orders stay in the queue until you call `AiIntents.Clear(npc)`, which empties it. Clear it once the NPC has
 done what you asked, as the example does.
 
+`AiIntents.Count(npc)` is how many orders are in the queue, and `AiIntents.Get(npc, index)` hands you a copy of one,
+where index 0 is the order the NPC runs now. A copy can go back in with `Enqueue`, which gives it a new sequence
+number, so a mod can take an NPC's orders, clear them, and put them back later.
+
 ### Reading what the NPC does
 
 `AiState` is reported by the game that simulates the NPC:
@@ -121,9 +125,29 @@ These read as members of the `Npc`: `npc.ReportedSeq`, `npc.Procedure`. When `Re
 `Enqueue` gave you, `ReportedOutcome` is the result of that order.
 
 :::note
-Not in 1.2.0 yet: aiming an order at an entity rather than a ref id, such as a player's character, which has no ref id.
+Not in 1.3.0 yet: aiming an order at an entity rather than a ref id, such as a player's character, which has no ref id.
 `AiIntentEntryExtensions.Target` and `LocateAt` exist, but they take an entity handle that shapes do not hand out.
 :::
+
+### NPCs out of sight {#npcs-out-of-sight}
+
+In the single-player game, an NPC goes on with its day when you are nowhere near: it walks its schedule from cell to
+cell, opens its shop, and runs its script. The game calls this low process. OblivionMP keeps it going on a server.
+
+Every NPC the game runs this way has an
+[`NpcLowProcess`](../../../api-reference/OblivionMP.SDK.Common.Archetypes/OblivionMP.SDK.Common.Archetypes.NpcLowProcess.md)
+entity, one per [dimension](dimensions.md), which every player in that dimension holds whether or not the NPC is near
+them. It carries the NPC's `RefId`, its `BaseId`, its script variables and the count of random rolls its script has
+made (`RollIndex`), so every game continues the same sequence. Look one up by the same ref id as the NPC.
+
+One player's game runs each of them: its owner, which runs the NPC's packages and script. The server takes reports
+about the NPC only from that game. When the NPC walks into a cell where players are, it gets an ordinary `Npc` entity
+as well. An NPC the server does not know yet stands still in a player's game rather than run its own AI, until the
+server has it.
+
+On the server, [`WorldRefs`](../../../api-reference/OblivionMP.SDK.Serverside.World/OblivionMP.SDK.Serverside.World.WorldRefs.md)
+answers who runs one: `SimulationOf(npcLowProcess)` gives its dimension and the player whose game runs it, and
+`IsSimulatedBy(npcLowProcess, player, dimension)` checks one player.
 
 ## On the client
 
@@ -140,4 +164,6 @@ nearby NPC is doing.
 * [AiIntentOutcome](../../../api-reference/ReadyM.Relay.Common.Oblivion.ECS.Values/ReadyM.Relay.Common.Oblivion.ECS.Values.AiIntentOutcome.md)
 * [AiProcedure](../../../api-reference/ReadyM.Relay.Common.Oblivion.ECS.Values/ReadyM.Relay.Common.Oblivion.ECS.Values.AiProcedure.md)
 * [AiIntentEntryExtensions](../../../api-reference/OblivionMP.SDK.Common.Ai/OblivionMP.SDK.Common.Ai.AiIntentEntryExtensions.md)
-* [Npc](../../../api-reference/OblivionMP.SDK.Common.Archetypes/OblivionMP.SDK.Common.Archetypes.Npc.md)
+* [Npc](../../../api-reference/OblivionMP.SDK.Common.Archetypes/OblivionMP.SDK.Common.Archetypes.Npc.md),
+  [NpcLowProcess](../../../api-reference/OblivionMP.SDK.Common.Archetypes/OblivionMP.SDK.Common.Archetypes.NpcLowProcess.md)
+* [WorldRefs](../../../api-reference/OblivionMP.SDK.Serverside.World/OblivionMP.SDK.Serverside.World.WorldRefs.md)

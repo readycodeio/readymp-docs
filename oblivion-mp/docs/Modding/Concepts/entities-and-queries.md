@@ -69,7 +69,12 @@ foreach (var (player, wallet) in entities.Query<Player, Wallet>())
 `Wallet` here is the mod template's mixin, which every `Player` gets through `[Extends]`. Naming a mixin like that
 in the query is the quickest way to read and write it in a loop.
 
-`InScope(scope)` narrows a query to the entities one area, cell or player holds. See [Scopes](scopes.md).
+`InScope(scope)` narrows a query to the entities one area, cell or player holds, and on the server
+`InDimension(dimensionId)` narrows it to one [dimension](../Game/dimensions.md). See [Scopes](scopes.md).
+
+On the server, a query walks only what is in memory. A cell no player has loaded is saved and released, and its
+entities are not there to find until a player loads it again (see
+[World and cells](../Game/world-and-cells.md#when-the-server-holds-a-cell)).
 
 An entity created while a loop runs is not visited by that loop.
 
@@ -82,7 +87,8 @@ declare an `[Index]`; the ones you will use most are:
 | --- | --- |
 | `MainCharacter` | `PlayerId` |
 | `Player` | `PlayerId` |
-| `Area` | `AreaId` |
+| `Dimension` | `DimensionId` |
+| `Area` | `FullAreaId` |
 | `Cell` | `FullCellId` |
 
 ```csharp
@@ -248,7 +254,7 @@ When they run:
 * A deletion inside a loop runs its handlers when the loop ends.
 
 :::note
-Not in 1.2.0 yet: a create handler on the client for an entity that arrives from the server. To react to one, look for
+Not in 1.3.0 yet: a create handler on the client for an entity that arrives from the server. To react to one, look for
 it in a service's `Update`.
 :::
 
