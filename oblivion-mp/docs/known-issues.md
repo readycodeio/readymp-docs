@@ -21,7 +21,6 @@ These came up in 1.3.0, and a 1.3.x hotfix will fix them.
 * After using the `Rebirth` command a player may become invisible to others.
 * Custom spells are not kept after a rebirth.
 * A bound weapon or bound armor conjured before a rebirth stays on the character permanently.
-* An NPC riding a horse may sit in the saddle in a T-pose. A player riding one is not affected.
 
 ## Saving
 
