@@ -15,6 +15,8 @@ We are aware of the following issues in the current release, and we're working o
 * Custom spells are not kept after a rebirth.
 * A bound weapon or bound armor conjured before a rebirth stays on the character permanently.
 * An NPC riding a horse may sit in the saddle in a T-pose. A player riding one is not affected.
+* Buying from an NPC does not work: the item you bought does not reach your inventory, and other players still see it in the merchant's stock.
+* Not every door locks at night. Some shop doors stay open, for example in the Market District.
 
 ## Saving
 
