@@ -11,7 +11,7 @@ A scope for one area of the world, holding what is in it while players are there
 
 ```csharp
 [Archetype(Replication = Replication.OwnershipBased)]
-public readonly struct Area : IScope, IArchetype, IArchetypeQueryable, IEntityShape, IIndexed<AreaId>
+public readonly struct Area : IScope, IArchetype, IArchetypeQueryable, IEntityShape, IIndexed<FullAreaId>
 ```
 
 #### Implements
@@ -20,7 +20,7 @@ public readonly struct Area : IScope, IArchetype, IArchetypeQueryable, IEntitySh
 [IArchetype](../ReadyM.SDK.Archetypes/ReadyM.SDK.Archetypes.IArchetype.md), 
 [IArchetypeQueryable](../ReadyM.SDK.Archetypes/ReadyM.SDK.Archetypes.IArchetypeQueryable.md), 
 [IEntityShape](../ReadyM.SDK.Archetypes/ReadyM.SDK.Archetypes.IEntityShape.md), 
-[IIndexed<AreaId\>](../ReadyM.SDK.Archetypes/ReadyM.SDK.Archetypes.IIndexed-1.md)
+[IIndexed<FullAreaId\>](../ReadyM.SDK.Archetypes/ReadyM.SDK.Archetypes.IIndexed-1.md)
 
 #### Inherited Members
 
@@ -37,18 +37,18 @@ public readonly struct Area : IScope, IArchetype, IArchetypeQueryable, IEntitySh
 
 ## Properties
 
-### <a id="ReadyM_SDK_Archetypes_Core_Area_AreaId"></a> AreaId
+### <a id="ReadyM_SDK_Archetypes_Core_Area_FullAreaId"></a> FullAreaId
 
-Which area this is.
+Which area this is, with its dimension.
 
 ```csharp
 [Index]
-public AreaId AreaId { get; set; }
+public FullAreaId FullAreaId { get; set; }
 ```
 
 #### Property Value
 
- AreaId
+ FullAreaId
 
 ### <a id="ReadyM_SDK_Archetypes_Core_Area_IsValid"></a> IsValid
 

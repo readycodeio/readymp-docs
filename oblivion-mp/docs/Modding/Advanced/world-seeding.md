@@ -5,8 +5,8 @@ sidebar_position: 2
 # World seeding
 
 The items lying around Cyrodiil, the plants you can harvest, the chests and the furniture all start out in the
-game's own data. For everyone to see the same world, the server turns them into entities: the first time a cell is
-created on the server, it reads that cell's placed objects from the game data and creates one entity for each. This
+game's own data. For everyone to see the same world, the server turns them into entities: the first time a player
+enters a cell, the server reads that cell's placed objects from the game data and creates one entity for each. This
 is called seeding. Later the server respawns what players took, the way the single-player game refills a cell after
 a few days. A mod can read where a seeded entity came from, keep it from respawning, and move a cell's respawn
 timer.
@@ -51,8 +51,13 @@ templates inventories are rolled from, and the plugins the seed was taken from, 
 [`LoadOrder`](../../../api-reference/OblivionMP.SDK.Common.Archetypes.Mixins/OblivionMP.SDK.Common.Archetypes.Mixins.LoadOrder.md) at
 every start.
 
-When a cell entity is created on the server, the seed loader loads that cell's placed objects from the seed. Every
-object whose base form is one of the types in `SeededFormTypes.All` becomes an entity in the cell:
+The server does not load the world at startup. A cell comes into memory when the first player's game loads it, and
+leaves it, saved, once no player has it loaded (see [World and cells](../Game/world-and-cells.md#when-the-server-holds-a-cell)).
+The server remembers which cells have been discovered, so only a cell that has never been in memory is seeded. Every
+later time, including after a restart, it is loaded from the save.
+
+When a new cell is created, the seed loader loads its placed objects from the seed. Every object whose base form is
+one of the types in `SeededFormTypes.All` becomes an entity in the cell:
 
 | Base form type | Becomes |
 | --- | --- |
@@ -64,8 +69,9 @@ object whose base form is one of the types in `SeededFormTypes.All` becomes an e
 | `Weapon`, `Armor`, `Clothing`, `Misc`, `Ingredient`, `Key`, `Book`, `AlchemyItem`, `Ammo`, `SoulGem`, `SigilStone`, `Apparatus`, `Light` | a [`DroppedItem`](../../../api-reference/OblivionMP.SDK.Common.Archetypes/OblivionMP.SDK.Common.Archetypes.DroppedItem.md) |
 
 Each seeded entity gets the object's ref id, base id, position, rotation and whether it starts disabled. An object
-that already has an entity, found by its ref id, is left alone, so a cell is never seeded twice. Everything else in
-the cell (NPCs, statics and the rest) stays the game's.
+that already has an entity, found by its ref id, is left alone. Everything else in the cell (NPCs, statics and the
+rest) stays the game's, apart from the persistent refs and the NPCs below, which are seeded with the world rather than
+with a cell.
 
 A seeded `Door` takes its lock from the game data, in
 [`LockState`](../../../api-reference/OblivionMP.SDK.Common.Archetypes.Mixins/OblivionMP.SDK.Common.Archetypes.Mixins.LockState.md),
@@ -94,28 +100,38 @@ mixin adds two values to every [`Cell`](../../../api-reference/ReadyM.SDK.Archet
 | `IsSeeded` | Whether the cell has been seeded. A client that sees it `true` already has every seeded entity of that cell. |
 | `RespawnedAtGameHours` | When the cell was seeded or last respawned, in game hours since the game started. |
 
-### Door schedules
+### Seeding the world and each dimension
 
-The game keeps some doors on a schedule, shop doors above all: open through the day, locked at night. On a server that
-schedule belongs to the seed loader, so a shop opens for everyone whether or not a player is near the shopkeeper who
-owns it.
+Some of the game's refs belong to no single cell. The seed loader creates them for every
+[dimension](../Game/dimensions.md) that seeds, the main one included, when that dimension is created:
 
-The seed lists the doors the game schedules. Once a second the seed loader looks over those of them that exist as
-entities and follows the schedule: unlocked at the opening hour, locked at the closing hour, by the server's
-clock. Every door in the world goes by the same hour, whether or not a player is near it.
+* **Persistent refs.** The NPCs and objects the game keeps track of wherever they are. Each becomes a
+  [resident](../Game/world-and-cells.md#residents) of its cell, so it exists before anyone has been to that cell.
+* **NPCs that live out of sight.** Every NPC the game keeps running while nobody is near gets an
+  [`NpcLowProcess`](../../../api-reference/OblivionMP.SDK.Common.Archetypes/OblivionMP.SDK.Common.Archetypes.NpcLowProcess.md)
+  entity in the dimension, which every player in that dimension holds. See [AI](../Game/ai.md#npcs-out-of-sight).
 
-Each opening and each closing is applied once. A player who picks a scheduled door open keeps it open until the next
-closing, and a mod that locks one keeps it locked until the next opening. The change itself is a
-[`LockChangeEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.LockChangeEvent.md) raised by the
-server with a `Source` of `Script`, the same event a mod raises to work a lock of its own.
+A world or dimension loaded from the save has them already, and is not seeded again. A mod does the same for its own
+content with an
+[`IDimensionSeeder`](../../../api-reference/ReadyM.SDK.Server.Seeding/ReadyM.SDK.Server.Seeding.IDimensionSeeder.md).
 
-The hours are the server owner's, in [the seed loader's settings](#seed-loader-settings), and a server that runs its
-own door logic turns the schedule off there.
+### Door locks {#door-locks}
+
+Shop and guild doors lock at night and open in the morning because the game's NPCs do it: a shopkeeper's AI package
+locks the shop at closing time. On a server, only the game that runs that NPC may do it. Its lock change reaches the
+server as a [`LockChangeEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.LockChangeEvent.md)
+with a `Source` of `Package` and the NPC in `SimulatingNpc`. The same change from any other game is refused with
+`NotSimulating`, so two players' copies of a shopkeeper never fight over the door.
+
+Since the [NPCs out of sight](../Game/ai.md#npcs-out-of-sight) keep running, a shop locks and opens on time while any
+player is in that dimension, near the shop or not. A mod works a lock of its own with the same event and a `Source` of
+`Script`.
 
 ### Respawning
 
-Every tick, the server looks for seeded cells whose `RespawnedAtGameHours` is 72 or more game hours in the past, and
-respawns them, whether or not anyone is there:
+Once a second, the server looks for seeded cells in memory whose `RespawnedAtGameHours` is 72 or more game hours in the
+past, and respawns them. A cell that is out of memory at that point respawns the next time a player brings it back.
+Each dimension's copy of a cell keeps its own timer. Respawning does this:
 
 * A seeded `DroppedItem` that was picked up or used gets its stack back to `SeededCount` and is enabled again. Items
   with `SeededCount` of `0` and persistent items are skipped.
@@ -127,29 +143,7 @@ The cell's `RespawnedAtGameHours` is then set to now. Game hours come from the w
 [`WorldClock`](../../../api-reference/OblivionMP.SDK.Serverside.Systems/OblivionMP.SDK.Serverside.Systems.WorldClock.md)`.NowGameHours()`
 reads.
 
-## The seed loader's settings {#seed-loader-settings}
-
-The seed loader reads `config.json` from its own `server/` folder at every start:
-
-```json title="mods/OblivionMp.SeedLoader/server/config.json"
-{
-  "DoorSchedule": {
-    "Enabled": true,
-    "OpenHour": 10,
-    "CloseHour": 22
-  }
-}
-```
-
-| Setting | Default | Purpose |
-| --- | --- | --- |
-| `DoorSchedule:Enabled` | `true` | `false` turns the schedule off and leaves every door as the game data seeded it, for a server that runs its own door logic. |
-| `DoorSchedule:OpenHour` | `10` | The hour the scheduled doors unlock, 0 to 23. |
-| `DoorSchedule:CloseHour` | `22` | The hour they lock, 0 to 23. A closing hour before the opening hour is a schedule that runs across midnight. |
-
-The two hours have to differ, and both have to be an hour of the day. Anything else turns the schedule off for that
-run, with a warning in the server log. Edit the file and restart the server, as with [any mod's
-config](../../Server/mod-management.md#configuring-mods).
+The seed loader has no settings of its own.
 
 ## What a mod can change
 
@@ -163,6 +157,7 @@ Change seeding values on the server. On a client they are read only.
 | Respawn a cell on the next tick | Set its `RespawnedAtGameHours` to 72 or more hours before now. |
 | Wait until a cell's world items are all there | Check the cell's `IsSeeded`. Works on the client too. |
 | Know whether objects of a form type get an entity | `SeededFormTypes.IsSeeded(formType)`. |
+| Leave a dimension's cells empty for your mod to fill | Create the dimension with `Seed` off. See [Dimensions](../Game/dimensions.md). |
 
 `CellSeeding` extends `Cell`, so its values read straight off a cell. Its setters are methods, as on every mixin that
 extends another shape:
@@ -192,7 +187,7 @@ public sealed partial class RespawnHold(IEntities entities, WorldClock clock)
 
 :::note
 
-Not in 1.2.0 yet: changing the respawn interval for the whole server, or seeding a cell from a mod. The interval is 72
+Not in 1.3.0 yet: changing the respawn interval for the whole server, or seeding a cell from a mod. The interval is 72
 game hours, as in the single-player game.
 
 :::
@@ -219,3 +214,7 @@ game hours, as in the single-player game.
 * [DroppedItem](../../../api-reference/OblivionMP.SDK.Common.Archetypes/OblivionMP.SDK.Common.Archetypes.DroppedItem.md)
 * [Cell](../../../api-reference/ReadyM.SDK.Archetypes.Core/ReadyM.SDK.Archetypes.Core.Cell.md)
 * [WorldClock](../../../api-reference/OblivionMP.SDK.Serverside.Systems/OblivionMP.SDK.Serverside.Systems.WorldClock.md)
+* [NpcLowProcess](../../../api-reference/OblivionMP.SDK.Common.Archetypes/OblivionMP.SDK.Common.Archetypes.NpcLowProcess.md)
+* [IDimensionSeeder](../../../api-reference/ReadyM.SDK.Server.Seeding/ReadyM.SDK.Server.Seeding.IDimensionSeeder.md)
+* [LockChangeSource](../../../api-reference/ReadyM.Relay.Common.Oblivion.Rpc/ReadyM.Relay.Common.Oblivion.Rpc.LockChangeSource.md),
+  [LockChangeReject](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.LockChangeReject.md)

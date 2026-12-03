@@ -121,7 +121,7 @@ An item on the ground is a `DroppedItem`:
 | --- | --- |
 | `BaseId` | What the item is. |
 | `StackSize` | How many lie there. |
-| `Position`, `Rotation` | Where, and which way it faces. |
+| `Position`, `Rotation`, `Pitch`, `Roll` | Where, and which way it faces. Pitch and roll are zero unless it rests tilted, such as an arrow stuck in a wall. |
 | `Durability`, `Charge`, `Poison` | Its condition, enchantment charge and applied poison. The first two are -1 for the defaults, and `Poison` is `default` for no poison. These come from `ItemExtraData`. |
 | `RefId` | The reference the game knows it by. |
 | `IsDisabled` | Set while the item is out of the world: it starts disabled in the game files, or a player took it. |
@@ -131,6 +131,9 @@ When a player picks up an item someone dropped, the entity is deleted. When they
 the game files, the entity stays, with `IsDisabled` set, so the item can come back when the cell respawns. Items
 from the game files only exist as entities on a server that seeds the world (see
 [World seeding](../Advanced/world-seeding.md)).
+
+An arrow that sticks in the ground or a wall becomes a `DroppedItem` on the server, at the angle it landed, so every
+player sees it there and any of them can pick it up.
 
 ## On the client
 
@@ -162,7 +165,7 @@ The item lands in the cell the local player is in. `SpawnDroppedItem` throws an 
 the local character exists or while the player is in no area.
 
 :::note
-Not in 1.2.0 yet: dropping an item from the client with a specific condition or enchantment charge.
+Not in 1.3.0 yet: dropping an item from the client with a specific condition or enchantment charge.
 `IItems.SpawnDroppedItem` takes neither. The server can do it, by creating the `DroppedItem` itself (below).
 :::
 

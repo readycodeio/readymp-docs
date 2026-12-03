@@ -52,6 +52,18 @@ public NetworkFormId BaseId { get; set; }
 
  NetworkFormId
 
+### <a id="OblivionMP_SDK_Common_Archetypes_Door_IsAwayFromOrigin"></a> IsAwayFromOrigin
+
+Whether it is away from its origin dimension, under a server ref.
+
+```csharp
+public bool IsAwayFromOrigin { get; }
+```
+
+#### Property Value
+
+ [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
+
 ### <a id="OblivionMP_SDK_Common_Archetypes_Door_IsDestroyed"></a> IsDestroyed
 
 Whether a script marked the object destroyed, which keeps it from activating.
@@ -156,6 +168,31 @@ public uint LinkedRefId { get; set; }
 
  [uint](https://learn.microsoft.com/dotnet/api/system.uint32)
 
+### <a id="OblivionMP_SDK_Common_Archetypes_Door_OriginalRefId"></a> OriginalRefId
+
+The placed ref it has in its origin dimension, while it is away from there under a server ref. 0 while it holds
+its own ref.
+
+```csharp
+public uint OriginalRefId { get; set; }
+```
+
+#### Property Value
+
+ [uint](https://learn.microsoft.com/dotnet/api/system.uint32)
+
+### <a id="OblivionMP_SDK_Common_Archetypes_Door_Pitch"></a> Pitch
+
+The pitch, in degrees. Zero unless the entity rests tilted.
+
+```csharp
+public float Pitch { get; set; }
+```
+
+#### Property Value
+
+ [float](https://learn.microsoft.com/dotnet/api/system.single)
+
 ### <a id="OblivionMP_SDK_Common_Archetypes_Door_Position"></a> Position
 
 The position in the game's world space, in centimeters.
@@ -179,6 +216,18 @@ public uint RefId { get; set; }
 #### Property Value
 
  [uint](https://learn.microsoft.com/dotnet/api/system.uint32)
+
+### <a id="OblivionMP_SDK_Common_Archetypes_Door_Roll"></a> Roll
+
+The roll, in degrees. Zero unless the entity rests tilted.
+
+```csharp
+public float Roll { get; set; }
+```
+
+#### Property Value
+
+ [float](https://learn.microsoft.com/dotnet/api/system.single)
 
 ### <a id="OblivionMP_SDK_Common_Archetypes_Door_RollIndex"></a> RollIndex
 

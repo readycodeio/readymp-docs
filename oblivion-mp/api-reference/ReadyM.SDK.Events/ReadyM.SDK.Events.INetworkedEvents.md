@@ -61,4 +61,29 @@ void RaiseAs<T>(PlayerId origin, T networkEvent) where T : struct, INetworkedEve
 Useful for implementing server-side bots or AI that act on behalf of a player,
 or for a server-side mod that wants to raise an event as though it came from a player.
 
+### <a id="ReadyM_SDK_Events_INetworkedEvents_RaiseIn__1_ReadyM_Api_Idents_DimensionId___0_"></a> RaiseIn<T\>\(DimensionId, T\)
+
+Server only: raises it from the server in <code class="paramref">dimension</code>, for an event with no subject, which
+**Raise%60%601(%60%600)** puts in the main dimension. An area or cell the event names by id is that dimension's.
+
+```csharp
+void RaiseIn<T>(DimensionId dimension, T networkEvent) where T : struct, INetworkedEvent
+```
+
+#### Parameters
+
+`dimension` DimensionId
+
+`networkEvent` T
+
+#### Type Parameters
+
+`T` 
+
+#### Exceptions
+
+ [ArgumentException](https://learn.microsoft.com/dotnet/api/system.argumentexception)
+
+The event's subject is in another dimension.
+
 

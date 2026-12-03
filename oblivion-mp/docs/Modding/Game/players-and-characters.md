@@ -66,6 +66,7 @@ when you use it.
 | `LevelMixin` | `Level`, and `LevelExperience`, the progress towards the next one |
 | `PlayerActivity` | `InCombat`, `InDialogue`, and `DetectedByOtherPlayer`: the player is sneaking and another player's character can see them |
 | `Appearance` | `Sex` (a `CharacterSex`), the race, hair, eye and face asset paths, and the face morph and skin collections |
+| `CharacterIdentity` | `Name`, `Race`, `IsFemale`, `Class` and `Birthsign`: who the character is, as picked in character creation. `Race`, `Class` and `Birthsign` are form ids. See [Changing who a character is](#changing-who-a-character-is). |
 | `Quiver` | `HasQuiver` and `ArrowCount` |
 | `Equipment` | The inventory. See [Items and inventories](items-and-inventories.md). |
 | `ParentCell` | `ParentCellKind`, `ParentCellX`, `ParentCellY`: the cell the character stands in. See [World and cells](world-and-cells.md). |
@@ -140,6 +141,30 @@ reported that attribute yet; `TryGetEffective` returns `false` instead.
 Write `BaseSkillAttributes` and the effective values follow. Only the base is saved, so a bonus you write there is
 permanent, and one the game puts in `SkillAttributes` goes when its effect ends.
 
+### Changing who a character is
+
+When the server writes a `CharacterIdentity` value, the player's own game applies it on its next frame. Nothing waits
+for a reload or a Rebirth:
+
+| Field | What the game does |
+| --- | --- |
+| `Name` | Takes the new name. An empty name leaves the old one. |
+| `Race` | Takes away the old race's spells, abilities and powers and gives the new race's, in effect at once. |
+| `IsFemale` | Sets the character's sex. |
+| `Class` | Takes the new class. `0` leaves the old one. |
+| `Birthsign` | Takes away the old sign's spells, abilities and powers and gives the new sign's, in effect at once. `0` leaves the old one. |
+
+A write only changes those, which is not all that the game's race, class and birthsign menus change:
+
+* The model does not change. How the character looks is `Appearance`, its race and sex included; write it too.
+* Attributes and skills keep their values: no racial or class bonus is added or taken away. Write them as well when
+  you restore a saved character.
+* While `Race` is `0`, the game ignores the whole write.
+
+A form id the game has not loaded yet is applied once it is. A form id of the wrong kind, such as a class id in
+`Race`, leaves that field as it was and logs a warning in the game's log. The values are saved with the player, and the
+game applies them again whenever the character is loaded.
+
 ### NPCs and summons
 
 An `Npc` is a person or creature from the game. It has the same `Transform`, `Vitals`, `LevelMixin`, `Equipment`,
@@ -147,7 +172,9 @@ An `Npc` is a person or creature from the game. It has the same `Transform`, `Vi
 
 * `RefId`, the reference the game knows it by;
 * `SpawnerRefId`, set when it came from a spawner (see [Spawning](spawning.md));
-* its AI state, and a queue of orders the server can give it (see [AI](ai.md)).
+* its AI state, and a queue of orders the server can give it (see [AI](ai.md));
+* `Rider` and `RiderRefId`, who rides it, and `Mode`, how the engine moves it (see
+  [Horses and mounts](horses-and-mounts.md)).
 
 NPCs have no appearance, attributes or activity flags in the SDK.
 
@@ -157,7 +184,9 @@ deletes it when the summon ends. On top of everything an `Npc` has, it carries `
 A `ServerSummon` converts to an `Npc` wherever one is asked for.
 
 Each NPC is simulated by one player's game, usually the master client of the cell it is in. That game moves it,
-fights with it and reports its values; everyone else sees a copy.
+fights with it and reports its values; everyone else sees a copy. An NPC that walks off where no player can see it
+goes on living, run by one player's game; see [AI](ai.md#npcs-out-of-sight). To know when another game takes an NPC
+over, see [Horses and mounts](horses-and-mounts.md#who-rides-and-who-runs-the-horse).
 
 ### Who changes what
 
@@ -242,7 +271,7 @@ Two client-only mixins add what only this game knows about each character it sho
 | Mixin | Member | Meaning |
 | --- | --- | --- |
 | `LocalVisibility` | `Hidden` | How hard the character is to see here: 0 in plain sight, 1 invisible. |
-| `MappedActor` | `Pawn` | The game actor that shows this character, or `IntPtr.Zero` while there is none. Use it only to notice that the actor changed, never to read memory through it. An `Npc` has it too. |
+| `MappedActor` | `Pawn` | The address of the Unreal `AActor` that shows this character, as UE4SS's `UObject:GetAddress()` gives it (not the TES actor), or `IntPtr.Zero` while there is none. Use it to match that actor or to notice that it changed, never to read memory through it. An `Npc` has it too. |
 | `LocalRefId` | `LocalRefId` | The reference id this game knows the character by. Dropped items, furniture, containers and flora have it too. |
 
 The MarkerMod in the SDK repository uses both to fade a name marker over each player as they hide.
@@ -260,8 +289,9 @@ the server's own interface, not the client's `IPlayers` above, and you ask for i
 | --- | --- |
 | `Kick(playerId)` | Disconnects the player at once. They cannot rejoin until they restart the game. |
 | `GetReadyMId(playerId)` | The id of the player's ReadyM account, or `null` if the server has not seen them since it started. |
-| `InArea(areaId)` | The players in an area. |
-| `InCell(fullCellId)` | The players who have a cell loaded. |
+| `GetCurrentArea(playerId)` | The area the player stands in, as a `FullAreaId`, or `null` while they are in none. |
+| `InArea(fullAreaId)` | The players in one [dimension](dimensions.md)'s copy of an area. `InArea(areaId)` counts every dimension. |
+| `InCell(fullCellId)` | The players who have one dimension's copy of a cell loaded. `InCell(areaId, cellId)` counts every dimension. |
 
 A `PlayerId` is only good for one connection. The account id stays the same across reconnects, server restarts and
 servers, so key anything you keep on disk by it:
@@ -288,6 +318,74 @@ public sealed partial class Visits(IPlayers players)
 
 To run code when a player connects or leaves, see [Server events](server-events.md).
 
+### Moving players {#moving-players}
+
+The server moves a player with a
+[`PlayerTeleportEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.PlayerTeleportEvent.md):
+the `Player`, the `Area` to go to, a `Position` and a `Rotation` (the yaw), in the units of `Transform`. The area can
+be an interior or an exterior world space, near or far. Every move goes through a loading screen, as a load door does,
+and a move asked for during a load runs after it.
+
+A spawn point is where a character starts after every load of the world: joining the server, a rebirth, a
+[dimension](dimensions.md) change, and a world reload. Without one, a character starts where the world save
+OblivionMP ships with puts it. Ask for
+[`SpawnPoints`](../../../api-reference/OblivionMP.SDK.Serverside.World/OblivionMP.SDK.Serverside.World.SpawnPoints.md)
+in a constructor: `Set(main, spawnPoint)` gives a character one, `Set(main, null)` takes it away, and `Get(main)` reads
+it. A spawn point is saved with the character. It applies from the next load and never moves the character now, so
+raise a `PlayerTeleportEvent` as well to move them straight away.
+
+This pair of handlers gives each player a home they can set and go back to:
+
+```csharp title="MyMod.Server/RpcHandlers.cs"
+using OblivionMP.SDK.Common;
+using OblivionMP.SDK.Common.Archetypes;
+using OblivionMP.SDK.Common.Events;
+using OblivionMP.SDK.Serverside.World;
+using ReadyM.Relay.Server.Sdk.Rpc;
+using ReadyM.SDK.Archetypes.Core;
+using ReadyM.SDK.Attributes;
+using ReadyM.SDK.Events;
+using ReadyM.SDK.Server.Entities;
+
+namespace MyMod.Server;
+
+// SetHome and GoHome are [ClientToServer] contracts with no parameters.
+[RpcHandlersFor(typeof(RpcContracts))]
+public sealed partial class RpcHandlers(IEntities entities, SpawnPoints spawnPoints, INetworkedEvents events)
+{
+    // Where the player stands becomes their home: they start there after a rebirth or when they join again.
+    partial void OnSetHome(RpcContext context)
+    {
+        if (entities.TryLookup(context.Sender, out MainCharacter main) && entities.TryGetScope(main, out Area area))
+            spawnPoints.Set(main, new SpawnPoint(area.FullAreaId.Area, main.Position, main.Rotation));
+    }
+
+    // Takes the player home now.
+    partial void OnGoHome(RpcContext context)
+    {
+        if (!entities.TryLookup(context.Sender, out MainCharacter main)
+            || spawnPoints.Get(main) is not { } home
+            || !entities.TryLookup(context.Sender, out Player player))
+            return;
+
+        events.Raise(new PlayerTeleportEvent
+        {
+            Player = player,
+            Area = home.Area,
+            Position = home.Position,
+            Rotation = home.Rotation,
+        });
+    }
+}
+```
+
+An `AreaId` comes from an area the server has (`area.FullAreaId.Area`), or from `OblivionAreaIds`:
+`BuildInterior(cellRefId)` for an interior and `BuildExterior(worldSpaceEditorId)` for a world space.
+
+A [`WorldReloadEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.WorldReloadEvent.md)
+asks a player's game to load its world again, which also applies the character's spawn point. The SDK raises it
+itself when a dimension change needs one.
+
 ## Related diagnostics
 
 | Id | What it means | How to fix it |
@@ -302,12 +400,18 @@ To run code when a player connects or leaves, see [Server events](server-events.
 * [ServerSummon](../../../api-reference/OblivionMP.SDK.Common.Archetypes/OblivionMP.SDK.Common.Archetypes.ServerSummon.md)
 * [Character](../../../api-reference/OblivionMP.SDK.Common.Archetypes/OblivionMP.SDK.Common.Archetypes.Character.md)
 * [Player](../../../api-reference/ReadyM.SDK.Archetypes.Core/ReadyM.SDK.Archetypes.Core.Player.md)
+* [PlayerTeleportEvent](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.PlayerTeleportEvent.md),
+  [WorldReloadEvent](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.WorldReloadEvent.md)
+* [SpawnPoints](../../../api-reference/OblivionMP.SDK.Serverside.World/OblivionMP.SDK.Serverside.World.SpawnPoints.md),
+  [SpawnPoint](../../../api-reference/OblivionMP.SDK.Common/OblivionMP.SDK.Common.SpawnPoint.md)
+* [OblivionAreaIds](../../../api-reference/ReadyM.Relay.Common.Oblivion/ReadyM.Relay.Common.Oblivion.OblivionAreaIds.md)
 * [NicknameMixin](../../../api-reference/OblivionMP.SDK.Common.Archetypes.Mixins/OblivionMP.SDK.Common.Archetypes.Mixins.NicknameMixin.md)
 * [Transform](../../../api-reference/OblivionMP.SDK.Common.Archetypes.Mixins/OblivionMP.SDK.Common.Archetypes.Mixins.Transform.md)
 * [Vitals](../../../api-reference/OblivionMP.SDK.Common.Archetypes.Mixins/OblivionMP.SDK.Common.Archetypes.Mixins.Vitals.md)
   and its [field tokens](../../../api-reference/OblivionMP.SDK.Common.Archetypes.Mixins/OblivionMP.SDK.Common.Archetypes.Mixins.Vitals.Field.md)
 * [LevelMixin](../../../api-reference/OblivionMP.SDK.Common.Archetypes.Mixins/OblivionMP.SDK.Common.Archetypes.Mixins.LevelMixin.md)
 * [Appearance](../../../api-reference/OblivionMP.SDK.Common.Archetypes.Mixins/OblivionMP.SDK.Common.Archetypes.Mixins.Appearance.md)
+* [CharacterIdentity](../../../api-reference/OblivionMP.SDK.Common.Archetypes.Mixins/OblivionMP.SDK.Common.Archetypes.Mixins.CharacterIdentity.md)
 * [PlayerActivity](../../../api-reference/OblivionMP.SDK.Common.Archetypes.Mixins/OblivionMP.SDK.Common.Archetypes.Mixins.PlayerActivity.md)
 * [Quiver](../../../api-reference/OblivionMP.SDK.Common.Archetypes.Mixins/OblivionMP.SDK.Common.Archetypes.Mixins.Quiver.md)
 * [BaseSkillAttributes](../../../api-reference/OblivionMP.SDK.Common.Archetypes.Mixins/OblivionMP.SDK.Common.Archetypes.Mixins.BaseSkillAttributes.md),

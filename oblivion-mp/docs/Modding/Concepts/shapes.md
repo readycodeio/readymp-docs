@@ -241,7 +241,7 @@ public readonly partial struct Campfire;
 The other tags in the SDK are internal to the runtime and cannot be put on an archetype.
 
 :::note
-Not in 1.2.0 yet: checking or querying an entity by a tag. Tags are useful today for the SDK's own tags, which the
+Not in 1.3.0 yet: checking or querying an entity by a tag. Tags are useful today for the SDK's own tags, which the
 runtime reads.
 :::
 
@@ -265,7 +265,7 @@ if (entities.TryLookup(42, out Ticket ticket))
     entities.Delete(ticket);
 ```
 
-The core shapes are indexed already: `Player` by its `PlayerId`, `Area` by its `AreaId`, `Cell` by its `FullCellId`,
+The core shapes are indexed already: `Player` by its `PlayerId`, `Area` by its `FullAreaId`, `Cell` by its `FullCellId`,
 and `MainCharacter` by its `PlayerId`. That is how a server RPC handler finds the sender's player:
 `entities.TryLookup(context.Sender, out Player player)`. See [Identity values](identity.md).
 

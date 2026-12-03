@@ -1,13 +1,13 @@
 ---
 title: 'Struct ScriptDialogueResultEvent'
-description: 'A dialogue response ran its result script. The others run the same script with the talker''s copy as the player.'
+description: 'A dialogue response ran its result script. The others run the same script with Player''s copy as the player.'
 ---
 # Struct ScriptDialogueResultEvent
 
 Namespace: [OblivionMP.SDK.Common.Events](../OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.md)  
 Assembly: OblivionMP.SDK.Common.dll  
 
-A dialogue response ran its result script. The others run the same script with the talker's copy as the player.
+A dialogue response ran its result script. The others run the same script with **Player**'s copy as the player.
 
 ```csharp
 [NetworkedEvent(EventScope.Area, Policy.SubjectOwner, Reject = typeof(ScriptEventReject))]
@@ -29,12 +29,12 @@ public struct ScriptDialogueResultEvent
 
 ```csharp
 [Area]
-public AreaId Area { readonly get; set; }
+public FullAreaId Area { readonly get; set; }
 ```
 
 #### Property Value
 
- AreaId
+ FullAreaId
 
 ### <a id="OblivionMP_SDK_Common_Events_ScriptDialogueResultEvent_Code"></a> Code
 
@@ -47,6 +47,18 @@ public RelayMessageCode Code { get; }
 #### Property Value
 
  RelayMessageCode
+
+### <a id="OblivionMP_SDK_Common_Events_ScriptDialogueResultEvent_Player"></a> Player
+
+The player the result script's <code>player</code> is: the talker itself, or the player an npc's script was running for.
+
+```csharp
+public Character Player { readonly get; set; }
+```
+
+#### Property Value
+
+ [Character](../OblivionMP.SDK.Common.Archetypes/OblivionMP.SDK.Common.Archetypes.Character.md)
 
 ### <a id="OblivionMP_SDK_Common_Events_ScriptDialogueResultEvent_RefId"></a> RefId
 

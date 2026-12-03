@@ -39,4 +39,10 @@ The script runs per player, every client keeps its own state of the ref.
 
 
 
+`WrongPlayer = 4` 
+
+A player's own dialogue result names another player as the one it ran for.
+
+
+
 

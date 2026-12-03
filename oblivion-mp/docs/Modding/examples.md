@@ -4,7 +4,7 @@ sidebar_position: 6
 
 # Example mods
 
-These mods are written against the 1.2.0 SDK and build from NuGet packages. Read them next to the docs: each page
+These mods are written against the 1.3.0 SDK and build from NuGet packages. Read them next to the docs: each page
 explains one idea, and these show the ideas working together in a real mod.
 
 ## Mod template
@@ -131,8 +131,8 @@ Read it to learn:
   folder.
 * [Mod entry and config](Getting-started/mod-entry-and-config.md): reading data shipped in the mod's own folder
   through `ModDirectory`, and registering a singleton in `Init` for services to share.
-* [Services](Getting-started/services.md): services that implement the SDK's `ICellSeeder` and `IWorldSeeder`, which
-  the server calls for a new cell and a new world.
+* [Services](Getting-started/services.md): services that implement the SDK's `ICellSeeder`, `IWorldSeeder` and
+  `IDimensionSeeder`, which the server calls for a new cell, a new world and a new [dimension](Game/dimensions.md).
 * [Entities and queries](Concepts/entities-and-queries.md) and [Scopes](Concepts/scopes.md): creating entities in a
   cell's scope.
 * [World seeding](Advanced/world-seeding.md): the entities a seeded cell holds.
@@ -144,4 +144,5 @@ Open these first:
 | `OblivionMp.SnapshotLoader.Serverside/Mod.cs` | Where the seed is read from, and the snapshot the seeders share. |
 | `OblivionMp.SnapshotLoader.Serverside/SnapshotCellSeeder.cs` | Seeding a new cell: furniture, containers, plants and items. |
 | `OblivionMp.SnapshotLoader.Serverside/SnapshotWorldSeeder.cs` | Seeding a new world: item values and NPC templates. |
+| `OblivionMp.SnapshotLoader.Serverside/SnapshotDimensionSeeder.cs` | Seeding a new dimension: its NPCs out of sight and its persistent refs. |
 | `OblivionMp.SnapshotLoader.Serverside/WorldSnapshot.cs` | Reading the seed from `seed.zip` in the mod's `server/content/` folder. |

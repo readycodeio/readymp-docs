@@ -181,6 +181,11 @@ A weather form id is a `NetworkFormId`. The SDK has no catalog of weather forms 
 either read one off an area that already has the weather you want, with `area.WeatherFormId`, or write the form id
 from the game's data yourself. See [Identity](../Concepts/identity.md).
 
+An Oblivion gate's red storm stays with the players near the gate. The game keeps it apart from the area's weather, and
+the SDK leaves it alone rather than syncing it, so a master client standing at a gate does not turn everyone's sky red.
+A script's own weather commands work the same way: `SetWeather`, `ForceWeather` and `ReleaseWeatherOverride` change the
+sky of the player the script runs for, not the area's weather.
+
 To hear about every change a master reports, handle the event on the server. Its `Area` member is the area it is for:
 
 ```csharp title="MyMod.Server/WeatherLog.cs"
@@ -195,7 +200,7 @@ public sealed partial class WeatherLog(ILogger logger)
 {
     [EventHandler(Stage.Observe)]
     public void OnWeatherChange(in WeatherChangeEvent e)
-        => logger.LogInformation("Area {Area} turns to weather {Weather}", e.Area.AreaId, e.WeatherFormId);
+        => logger.LogInformation("Area {Area} turns to weather {Weather}", e.Area.FullAreaId, e.WeatherFormId);
 }
 ```
 

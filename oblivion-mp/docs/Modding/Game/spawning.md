@@ -35,7 +35,7 @@ public sealed partial class Ambush(IEntities entities, LeveledListRoll lists, Se
         if (!entities.TryLookup(target, out MainCharacter main)
             || main.ParentCellKind == ParentCellKind.Unknown
             || !entities.TryGetScope(main, out Area area)
-            || !entities.TryLookup(main.As<ParentCell>().ToFullCellId(area.AreaId), out Cell cell))
+            || !entities.TryLookup(main.As<ParentCell>().ToFullCellId(area.FullAreaId), out Cell cell))
             return 0;
 
         var owner = cell.MasterClient != PlayerId.Invalid ? cell.MasterClient : target;
@@ -134,7 +134,7 @@ The server keeps some records from the game files as server-only entities. They 
 | Shape | Holds | Made when |
 | --- | --- | --- |
 | `LeveledListTemplate` | A leveled list: `Id`, `ChanceNone`, `CalcAllLevels`, `CalcEachCount`, `CreatureTemplate`, and its `Entries` (`LeveledListItem`: `Level`, `Count`, `Form`, `Kind`) | A player's game loads a cell with spawners and reports their lists, or the server seeds the world |
-| `ContainerTemplate` | A container's record: `RefId`, `Respawns`, `IsOwnedByMerchant`, `MerchantRefId`, `BarterGold`, `IsRollPending`, and its `Items` (`BaseContainerItem`: `Form`, `Count`, `Kind`) | The server seeds the world |
+| `ContainerTemplate` | A container's record: `RefId`, `Respawns`, `IsOwnedByMerchant`, `MerchantRefId`, `BarterGold`, and its `Items` (`BaseContainerItem`: `Form`, `Count`, `Kind`) | The server seeds the world |
 | `NpcTemplate` | An NPC's record: `Id`, `Level`, `PcLevelOffset` (whether `Level` is relative to the player's), `CalcMin`, `CalcMax`, and its starting `Items` | The server seeds the world |
 | `ItemValues` | The base value of every item, by form id: a map from the form id's number to an `ItemValue` (`Value`, `HasComputedValue`) | The server seeds the world |
 
@@ -160,7 +160,7 @@ foreach (var values in entities.Query<ItemValues>())
 ```
 
 :::note
-Not in 1.2.0 yet: giving an NPC your mod spawns the inventory its record would roll. NPCs from spawners and from the
+Not in 1.3.0 yet: giving an NPC your mod spawns the inventory its record would roll. NPCs from spawners and from the
 game files get theirs from the server, but that roll is not open to mods, so a mod-spawned NPC starts with an empty
 inventory unless you fill it with `Inventories` (see [Items and inventories](items-and-inventories.md)).
 :::

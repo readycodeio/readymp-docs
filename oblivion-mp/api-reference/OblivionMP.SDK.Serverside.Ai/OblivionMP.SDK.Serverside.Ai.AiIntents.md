@@ -42,9 +42,25 @@ public static void Clear(Npc npc)
 
 `npc` Npc
 
+### <a id="OblivionMP_SDK_Serverside_Ai_AiIntents_Count_OblivionMP_SDK_Common_Archetypes_Npc_"></a> Count\(Npc\)
+
+How many orders are in the NPC's queue.
+
+```csharp
+public static int Count(Npc npc)
+```
+
+#### Parameters
+
+`npc` Npc
+
+#### Returns
+
+ [int](https://learn.microsoft.com/dotnet/api/system.int32)
+
 ### <a id="OblivionMP_SDK_Serverside_Ai_AiIntents_Enqueue_OblivionMP_SDK_Common_Archetypes_Npc_ReadyM_Relay_Common_Oblivion_ECS_Values_AiIntentEntry_"></a> Enqueue\(Npc, AiIntentEntry\)
 
-Adds an order to the end of the NPC's queue and returns its sequence number.
+Adds an order to the end of the NPC's queue under a new sequence number, and returns that number.
 
 ```csharp
 public static ushort Enqueue(Npc npc, AiIntentEntry intent)
@@ -59,5 +75,23 @@ public static ushort Enqueue(Npc npc, AiIntentEntry intent)
 #### Returns
 
  [ushort](https://learn.microsoft.com/dotnet/api/system.uint16)
+
+### <a id="OblivionMP_SDK_Serverside_Ai_AiIntents_Get_OblivionMP_SDK_Common_Archetypes_Npc_System_Int32_"></a> Get\(Npc, int\)
+
+A copy of the order at <code class="paramref">index</code> in the NPC's queue, where 0 is the order it runs now.
+
+```csharp
+public static AiIntentEntry Get(Npc npc, int index)
+```
+
+#### Parameters
+
+`npc` Npc
+
+`index` [int](https://learn.microsoft.com/dotnet/api/system.int32)
+
+#### Returns
+
+ AiIntentEntry
 
 

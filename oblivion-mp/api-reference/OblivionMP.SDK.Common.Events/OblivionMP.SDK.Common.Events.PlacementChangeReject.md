@@ -39,4 +39,10 @@ The ref stays in its cell, a move into another one is not carried.
 
 
 
+`NotSimulating = 4` 
+
+Another player's game simulates the npc whose script moved it.
+
+
+
 

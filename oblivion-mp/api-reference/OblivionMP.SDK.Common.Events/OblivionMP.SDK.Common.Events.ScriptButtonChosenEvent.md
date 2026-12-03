@@ -29,12 +29,12 @@ public struct ScriptButtonChosenEvent
 
 ```csharp
 [Area]
-public AreaId Area { readonly get; set; }
+public FullAreaId Area { readonly get; set; }
 ```
 
 #### Property Value
 
- AreaId
+ FullAreaId
 
 ### <a id="OblivionMP_SDK_Common_Events_ScriptButtonChosenEvent_Button"></a> Button
 

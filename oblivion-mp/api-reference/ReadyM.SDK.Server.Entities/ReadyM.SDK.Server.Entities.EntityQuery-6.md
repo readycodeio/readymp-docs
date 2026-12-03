@@ -38,6 +38,23 @@ public readonly ref struct EntityQuery<T1, T2, T3, T4, T5, T6> where T1 : struct
 
 ## Methods
 
+### <a id="ReadyM_SDK_Server_Entities_EntityQuery_6_InDimension_ReadyM_Api_Idents_DimensionId_"></a> InDimension\(DimensionId\)
+
+Narrows the query to one dimension: its area and cell scopes and what they hold, not the shared entities.
+Without it a query sees every dimension.
+
+```csharp
+public ScopedQuery<T1, T2, T3, T4, T5, T6> InDimension(DimensionId dimension)
+```
+
+#### Parameters
+
+`dimension` DimensionId
+
+#### Returns
+
+ [ScopedQuery](../ReadyM.SDK.Server.Entities/ReadyM.SDK.Server.Entities.ScopedQuery-6.md)<T1, T2, T3, T4, T5, T6\>
+
 ### <a id="ReadyM_SDK_Server_Entities_EntityQuery_6_InScope_ReadyM_SDK_Archetypes_Scope_"></a> InScope\(Scope\)
 
 Narrows the query to the entities one scope holds.

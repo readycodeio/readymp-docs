@@ -10,14 +10,6 @@ description: 'The types in the OblivionMP.SDK.Common.Archetypes namespace.'
 
 ### Classes
 
- [SpellForm.Field](../OblivionMP.SDK.Common.Archetypes/OblivionMP.SDK.Common.Archetypes.SpellForm.Field.md)
-
-Tokens naming each of SpellForm's values, for mappings and overrides.
-
- [MainCharacter.Field](../OblivionMP.SDK.Common.Archetypes/OblivionMP.SDK.Common.Archetypes.MainCharacter.Field.md)
-
-Tokens naming each of MainCharacter's values, for mappings and overrides.
-
  [EnchantedItemForm.Field](../OblivionMP.SDK.Common.Archetypes/OblivionMP.SDK.Common.Archetypes.EnchantedItemForm.Field.md)
 
 Tokens naming each of EnchantedItemForm's values, for mappings and overrides.
@@ -29,6 +21,14 @@ Tokens naming each of DroppedItem's values, for mappings and overrides.
  [AlchemyForm.Field](../OblivionMP.SDK.Common.Archetypes/OblivionMP.SDK.Common.Archetypes.AlchemyForm.Field.md)
 
 Tokens naming each of AlchemyForm's values, for mappings and overrides.
+
+ [MainCharacter.Field](../OblivionMP.SDK.Common.Archetypes/OblivionMP.SDK.Common.Archetypes.MainCharacter.Field.md)
+
+Tokens naming each of MainCharacter's values, for mappings and overrides.
+
+ [SpellForm.Field](../OblivionMP.SDK.Common.Archetypes/OblivionMP.SDK.Common.Archetypes.SpellForm.Field.md)
+
+Tokens naming each of SpellForm's values, for mappings and overrides.
 
 ### Structs
 
@@ -76,7 +76,13 @@ A player's character in the world.
 
  [Npc](../OblivionMP.SDK.Common.Archetypes/OblivionMP.SDK.Common.Archetypes.Npc.md)
 
-A person or creature from the game.
+A person or creature from the game. Its script variables are on its **NpcLowProcess**, found by the same
+ref id.
+
+ [NpcLowProcess](../OblivionMP.SDK.Common.Archetypes/OblivionMP.SDK.Common.Archetypes.NpcLowProcess.md)
+
+The script variables of a person or creature the game keeps running in nobody's sight, held on every client
+whether or not its **Npc** is loaded. Its owner is the player whose game simulates the actor: its packages and script.
 
  [ServerSummon](../OblivionMP.SDK.Common.Archetypes/OblivionMP.SDK.Common.Archetypes.ServerSummon.md)
 

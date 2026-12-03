@@ -42,6 +42,18 @@ public static Shape<Transform> All { get; }
 
  Shape<[Transform](../OblivionMP.SDK.Common.Archetypes.Mixins/OblivionMP.SDK.Common.Archetypes.Mixins.Transform.md)\>
 
+### <a id="OblivionMP_SDK_Common_Archetypes_Mixins_Transform_Field_Pitch"></a> Pitch
+
+Names Transform.Pitch.
+
+```csharp
+public static Value<Transform, float> Pitch { get; }
+```
+
+#### Property Value
+
+ Value<[Transform](../OblivionMP.SDK.Common.Archetypes.Mixins/OblivionMP.SDK.Common.Archetypes.Mixins.Transform.md), [float](https://learn.microsoft.com/dotnet/api/system.single)\>
+
 ### <a id="OblivionMP_SDK_Common_Archetypes_Mixins_Transform_Field_Position"></a> Position
 
 Names Transform.Position.
@@ -53,6 +65,18 @@ public static Value<Transform, Vector3> Position { get; }
 #### Property Value
 
  Value<[Transform](../OblivionMP.SDK.Common.Archetypes.Mixins/OblivionMP.SDK.Common.Archetypes.Mixins.Transform.md), [Vector3](https://learn.microsoft.com/dotnet/api/system.numerics.vector3)\>
+
+### <a id="OblivionMP_SDK_Common_Archetypes_Mixins_Transform_Field_Roll"></a> Roll
+
+Names Transform.Roll.
+
+```csharp
+public static Value<Transform, float> Roll { get; }
+```
+
+#### Property Value
+
+ Value<[Transform](../OblivionMP.SDK.Common.Archetypes.Mixins/OblivionMP.SDK.Common.Archetypes.Mixins.Transform.md), [float](https://learn.microsoft.com/dotnet/api/system.single)\>
 
 ### <a id="OblivionMP_SDK_Common_Archetypes_Mixins_Transform_Field_Rotation"></a> Rotation
 

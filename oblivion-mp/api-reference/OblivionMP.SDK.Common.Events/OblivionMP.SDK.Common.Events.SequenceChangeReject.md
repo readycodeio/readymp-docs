@@ -33,4 +33,10 @@ A mod is the ref's only writer, no script changes it.
 
 
 
+`NotSimulating = 3` 
+
+Another player's game simulates the npc whose script played it.
+
+
+
 

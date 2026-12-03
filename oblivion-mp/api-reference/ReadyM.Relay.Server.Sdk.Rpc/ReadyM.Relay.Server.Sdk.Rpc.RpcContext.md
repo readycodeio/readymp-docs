@@ -25,20 +25,34 @@ public readonly struct RpcContext
 
 ## Constructors
 
-### <a id="ReadyM_Relay_Server_Sdk_Rpc_RpcContext__ctor_ReadyM_Api_Idents_PlayerId_"></a> RpcContext\(PlayerId\)
+### <a id="ReadyM_Relay_Server_Sdk_Rpc_RpcContext__ctor_ReadyM_Api_Idents_PlayerId_ReadyM_Api_Idents_DimensionId_"></a> RpcContext\(PlayerId, DimensionId\)
 
 Contextual information passed to every generated <code>OnX</code> server RPC stub.
 Wraps per-message metadata so handler signatures stay clean as the context grows.
 
 ```csharp
-public RpcContext(PlayerId sender)
+public RpcContext(PlayerId sender, DimensionId dimension)
 ```
 
 #### Parameters
 
 `sender` PlayerId
 
+`dimension` DimensionId
+
 ## Properties
+
+### <a id="ReadyM_Relay_Server_Sdk_Rpc_RpcContext_Dimension"></a> Dimension
+
+Where the sender is: their area's dimension, else theirs. Pass it to lookups that should see it.
+
+```csharp
+public DimensionId Dimension { get; }
+```
+
+#### Property Value
+
+ DimensionId
 
 ### <a id="ReadyM_Relay_Server_Sdk_Rpc_RpcContext_Sender"></a> Sender
 

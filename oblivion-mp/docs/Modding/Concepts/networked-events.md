@@ -134,7 +134,7 @@ dropped there and none of its handlers run.
 | `Area` | Everyone in the area named by the member marked `[Area]`, or else in the subject's area. |
 | `Cell` | Everyone who has the cell named by the member marked `[Cell]` loaded, or else the subject's cell. |
 
-`[Area]` goes on an `AreaId` or `Area` member, `[Cell]` on a `FullCellId` or `Cell` member.
+`[Area]` goes on a `FullAreaId` or `Area` member, `[Cell]` on a `FullCellId` or `Cell` member.
 
 ### Who may raise it: `Policy`
 
@@ -162,6 +162,11 @@ events.Raise(new WaveEvent { Character = me });
 
 On the server, `RaiseAs(playerId, e)` raises an event as though that player had, which is how a server-side bot acts
 like a player. The policy check is skipped, and handlers cannot tell it from the player's own event.
+
+An event belongs to a [dimension](../Game/dimensions.md): the one its raiser is in, or for an event the server raises,
+its subject's. Only that dimension's players receive it. A server event with no subject goes to the main dimension;
+`RaiseIn(dimensionId, e)` raises it in another. A server handler reads the event's dimension from `ctx.Dimension`,
+with `using ReadyM.SDK.Server.Dimensions;`, and passes it to the lookups that take one.
 
 Raise on the ECS thread, where entities live. Everything the SDK calls your code from is already there: a service's
 `Start` and `Update`, an RPC handler, a key bind, an event handler. A raise from a thread of your own, such as inside a
@@ -282,9 +287,11 @@ and your mod can handle any of them in any stage the table above allows.
 | [`PlayerConsumeEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.PlayerConsumeEvent.md) | `Area` | `SubjectOwner` | `ctx.Cancel()` | A character ate or drank an item. |
 | [`ShieldBashEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.ShieldBashEvent.md) | `Area` | `SubjectOwner` | `ctx.Cancel()` | A character bashed another with its shield. The other games replay the hit, the basher's own game has done it already. |
 | [`HorseMountRequestedEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.HorseMountRequestedEvent.md) | `Server` | `SubjectOwner` | [`HorseMountReject`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.HorseMountReject.md) | A character is getting on a horse. The server names it as the rider and moves the horse to the rider's client. A horse that already has a rider refuses. |
+| [`HorseMountedEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.HorseMountedEvent.md) | `Area` | `SubjectOwner` | `ctx.Cancel()` | A character sits in the saddle. See [Horses and mounts](../Game/horses-and-mounts.md). |
+| [`HorseDismountRequestedEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.HorseDismountRequestedEvent.md) | `Area` | `SubjectOwner` | [`HorseDismountReject`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.HorseDismountReject.md) | A player asks to get off. Their game dismounts only once the server agrees. |
 | [`HorseDismountedEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.HorseDismountedEvent.md) | `Server` | `SubjectOwner` | `ctx.Cancel()` | A character got off its horse. |
 | [`DoorTransitionEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.DoorTransitionEvent.md) | `Server` | `SubjectOwner` | [`DoorTransitionReject`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.DoorTransitionReject.md) | A door was opened or closed. A refused transition puts the actor's game back to the door's state. |
-| [`LockChangeEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.LockChangeEvent.md) | `Server` | `SubjectOwner` | [`LockChangeReject`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.LockChangeReject.md) | A lock was locked or unlocked. A refused change puts the actor's game back to the lock's state. |
+| [`LockChangeEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.LockChangeEvent.md) | `Server` | `SubjectOwner` | [`LockChangeReject`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.LockChangeReject.md) | A lock was locked or unlocked, by a player, a script or an NPC's package (`SimulatingNpc` names the NPC). A refused change puts the actor's game back to the lock's state. |
 | [`LockpickClaimEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.LockpickClaimEvent.md) | `Area` | `SubjectOwner` | [`LockpickReject`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.LockpickReject.md) | A player starts picking a lock. One picker per lock: the picker's own game opens the menu once the server agrees. |
 | [`LockpickReleaseEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.LockpickReleaseEvent.md) | `Area` | `SubjectOwner` | `ctx.Cancel()` | A player stopped picking a lock, picked or not. |
 | [`ScriptActivationEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.ScriptActivationEvent.md) | `Area` | `SubjectOwner` | [`ScriptEventReject`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.ScriptEventReject.md) | A scripted ref was activated. The other games replay the activation on their copy. |
@@ -292,13 +299,15 @@ and your mod can handle any of them in any stage the table above allows.
 | [`ScriptHitWithEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.ScriptHitWithEvent.md) | `Area` | `SubjectOwner` | [`ScriptEventReject`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.ScriptEventReject.md) | A scripted ref was hit with a weapon. |
 | [`ScriptTriggerEnteredEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.ScriptTriggerEnteredEvent.md) | `Area` | `SubjectOwner` | [`ScriptEventReject`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.ScriptEventReject.md) | An actor stepped into a scripted trigger. The others raise the trigger on their copy every tick until it leaves. |
 | [`ScriptTriggerLeftEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.ScriptTriggerLeftEvent.md) | `Area` | `SubjectOwner` | [`ScriptEventReject`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.ScriptEventReject.md) | An actor stepped out of a scripted trigger. |
-| [`ScriptDialogueResultEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.ScriptDialogueResultEvent.md) | `Area` | `SubjectOwner` | [`ScriptEventReject`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.ScriptEventReject.md) | A dialogue response ran its result script. The others run the same script with the talker's copy as the player. |
+| [`ScriptDialogueResultEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.ScriptDialogueResultEvent.md) | `Area` | `SubjectOwner` | [`ScriptEventReject`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.ScriptEventReject.md) | A dialogue response ran its result script. The others run the same script, with `Player` as the script's player. |
 | [`ScriptButtonChosenEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.ScriptButtonChosenEvent.md) | `Area` | `SubjectOwner` | [`ScriptEventReject`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.ScriptEventReject.md) | A player picked a button in a script's message box. The others hand the same button to their copy of the script. |
-| [`ScriptVariablesChangeEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.ScriptVariablesChangeEvent.md) | `Server` | `Anyone` | [`ScriptVariablesChangeReject`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.ScriptVariablesChangeReject.md) | A script wrote its variables on a ref, as the owner of the script block reports them. |
+| [`ScriptVariablesChangeEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.ScriptVariablesChangeEvent.md) | `Server` | `Anyone` | [`ScriptVariablesChangeReject`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.ScriptVariablesChangeReject.md) | A script wrote variables on a ref, as the owner of the script block reports them: only the ones that changed. `SimulatingNpc` names the NPC whose own script wrote them. |
 | [`SequenceChangeEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.SequenceChangeEvent.md) | `Server` | `Anyone` | [`SequenceChangeReject`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.SequenceChangeReject.md) | A ref plays an animation sequence. The result is the ref's last finished sequence. |
 | [`PlacementChangeEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.PlacementChangeEvent.md) | `Server` | `Anyone` | [`PlacementChangeReject`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.PlacementChangeReject.md) | A script moved a ref within its cell. The result is the ref's transform. |
 | [`PresenceChangeEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.PresenceChangeEvent.md) | `Server` | `Anyone` | [`PresenceChangeReject`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.PresenceChangeReject.md) | A script enabled, disabled or destroyed a ref. |
 | [`LinkedPathPointsChangeEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.LinkedPathPointsChangeEvent.md) | `Server` | `Anyone` | [`LinkedPathPointsChangeReject`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.LinkedPathPointsChangeReject.md) | A script enabled or disabled the path points a ref links. |
+| [`PlayerTeleportEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.PlayerTeleportEvent.md) | `Single` | `ServerAuthoritative` | `ctx.Cancel()` | The server moves a player. See [Players and characters](../Game/players-and-characters.md#moving-players). |
+| [`WorldReloadEvent`](../../../api-reference/OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.WorldReloadEvent.md) | `Single` | `ServerAuthoritative` | `ctx.Cancel()` | The server asks a player's game to reload its world. |
 
 These report what a game already did. Refusing `HealthChangedEvent` takes the change back, since the SDK guesses at
 `Hp` while it waits; for the others, refusing stops the server or the other players from applying it, but the raising
@@ -318,6 +327,16 @@ ref, through its `Run` and `Target` members. `WorldActivator`, `Door`, `Containe
 The SDK writes neither. A session that sets no rules of its own runs quests, dialogue results, actors and objects the
 way the game does, with `Run`, and lets script commands change a ref `Everywhere`. To have one client run a script and
 the rest take the outcome through the sync, a server mod sets `OwnerOnly` itself.
+
+A script's `player` is the player it runs for, on every game. A dialogue result runs for the player in the conversation,
+or for the player an NPC's script was running for when two NPCs talk, and the other games replay it with that player,
+named in `ScriptDialogueResultEvent.Player`. A player's own game may only name itself there: the server refuses
+anything else with `WrongPlayer`. A quest stage's result script runs with the player of the script that set the stage,
+and quest commands such as `StartQuest` and `SetStage` only take effect on that player's game. So a reward or a payment
+in a result script reaches one player, not everyone in the area.
+
+The same goes for the sky: `SetWeather`, `ForceWeather` and `ReleaseWeatherOverride` change the weather on the game of
+the player the script runs for.
 
 ## On the client and on the server
 

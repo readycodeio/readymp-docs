@@ -42,6 +42,18 @@ public static Shape<RefIdMixin> All { get; }
 
  Shape<[RefIdMixin](../OblivionMP.SDK.Common.Archetypes.Mixins/OblivionMP.SDK.Common.Archetypes.Mixins.RefIdMixin.md)\>
 
+### <a id="OblivionMP_SDK_Common_Archetypes_Mixins_RefIdMixin_Field_OriginalRefId"></a> OriginalRefId
+
+Names RefIdMixin.OriginalRefId.
+
+```csharp
+public static Value<RefIdMixin, uint> OriginalRefId { get; }
+```
+
+#### Property Value
+
+ Value<[RefIdMixin](../OblivionMP.SDK.Common.Archetypes.Mixins/OblivionMP.SDK.Common.Archetypes.Mixins.RefIdMixin.md), [uint](https://learn.microsoft.com/dotnet/api/system.uint32)\>
+
 ### <a id="OblivionMP_SDK_Common_Archetypes_Mixins_RefIdMixin_Field_RefId"></a> RefId
 
 Names RefIdMixin.RefId.

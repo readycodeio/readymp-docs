@@ -17,11 +17,22 @@ Identifies a cell within an area.
 The main difference between a cell and an area is that a player can be only in one area at once, but can have many cells active within that area.
 <remarks>Cells are only used in OblivionMP for now. WukongMP does not use cells.</remarks>
 
+ [DimensionId](../ReadyM.Api.Idents/ReadyM.Api.Idents.DimensionId.md)
+
+Identifies a dimension: one copy of the game world on a server. The main dimension is **Main**; a
+persistent dimension keeps its id for good, a temporary one for the run. Sent to clients and saved as its
+**Value**. The default value is **Invalid**.
+
+ [FullAreaId](../ReadyM.Api.Idents/ReadyM.Api.Idents.FullAreaId.md)
+
+Fully identifies an area: the area and the dimension it is in. The same **AreaId** in two dimensions is
+two areas, so an area scope is keyed by this.
+
  [FullCellId](../ReadyM.Api.Idents/ReadyM.Api.Idents.FullCellId.md)
 
-Fully identifies a cell across the whole game world by pairing it with its parent area.
-A **CellId** only has to be unique within its parent **AreaId**, so a cell can only be
-uniquely identified by the (**AreaId**, **CellId**) pair represented by this struct.
+Fully identifies a cell across the whole server: its dimension, its parent area and the cell.
+A **CellId** only has to be unique within its parent **AreaId**, and an area within its
+dimension, so a cell is only uniquely identified by all three.
 
  [PlayerId](../ReadyM.Api.Idents/ReadyM.Api.Idents.PlayerId.md)
 

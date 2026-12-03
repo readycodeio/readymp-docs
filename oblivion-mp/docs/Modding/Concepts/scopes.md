@@ -4,8 +4,9 @@ sidebar_position: 3
 
 # Scopes
 
-A scope is an entity that holds other entities: an area of the world, a cell inside it, or a player. Two things follow
-from that. An entity held by a scope is deleted together with it, so you never clean up after an area that emptied.
+A scope is an entity that holds other entities: a dimension, an area of the world, a cell inside it, or a player. Two
+things follow from that. An entity held by a scope goes together with it, so you never clean up after an area that
+emptied.
 And a client only sees what is in the scopes its player is in, which is how a player in Cyrodiil's wilderness is not
 sent every dropped item in the Imperial City.
 
@@ -42,7 +43,7 @@ public sealed partial class AreaCensus(IEntities entities, ILogger logger)
             foreach (var main in entities.Query<MainCharacter>().InScope(area))
                 players++;
 
-            logger.LogInformation("Area {Area}: {Players} players", area.AreaId, players);
+            logger.LogInformation("Area {Area}: {Players} players", area.FullAreaId, players);
         }
     }
 }
@@ -58,8 +59,9 @@ them, look them up and read their values the same way:
 | Shape | In Oblivion | Exists | Who sees what it holds | Its own values |
 | --- | --- | --- | --- | --- |
 | `World` | The whole session. | One, from server start to shutdown. | Every player. | None of its own. |
-| `Area` | A world space: the outer container players move around in. Two players in one area can be far apart. | One per area a player has entered. Created when the first player enters, and kept after the last one leaves. | The players in that area. | `AreaId`, `MasterClient` |
-| `Cell` | The loaded piece of a world space a player is standing in, one level finer than an area. | One per cell a player has loaded. Created when the first player loads it, and kept after the last one unloads it. | The players who have that cell loaded. | `FullCellId`, `MasterClient` |
+| `Dimension` | One copy of the world. See [Dimensions](../Game/dimensions.md). | The main one from server start, and one for each dimension a mod creates. | The players in that dimension. | `Id` |
+| `Area` | A world space: the outer container players move around in. Two players in one area can be far apart. | One per area a player is in, per dimension. Created or loaded when the first player enters, saved and released after the last one leaves. | The players in that area. | `FullAreaId`, `MasterClient` |
+| `Cell` | The loaded piece of a world space a player is standing in, one level finer than an area. | One per cell a player has loaded, per dimension. Created or loaded when the first player loads it, saved and released after the last one unloads it. | The players who have that cell loaded. | `FullCellId`, `MasterClient` |
 | `Player` | A connected player, wherever they are. | One per player, from connecting until disconnecting. | Every player. | `PlayerId` |
 
 A player's scope is global, like the `Player` entity itself: what it holds reaches every connected player, wherever
@@ -67,7 +69,7 @@ they and that player are, and is deleted when that player disconnects. Use it fo
 and should follow them between areas.
 
 `MasterClient` is the player whose game simulates what the area or cell holds, such as its NPCs. The SDK sets
-`AreaId`, `FullCellId`, `MasterClient` and `PlayerId`: read them, never write them.
+`Id`, `FullAreaId`, `FullCellId`, `MasterClient` and `PlayerId`: read them, never write them.
 
 `World` is not a scope you put things in. It is the one entity that stands for the session, reached through
 `entities.World`, and it carries session-wide values such as the difficulty. An entity created without a scope
@@ -78,11 +80,16 @@ game shows it only once its cell is loaded there. When the player moves to anoth
 created again in the new one, so keep anything that has to last for the whole session on `Player`, not on
 `MainCharacter`.
 
-### Areas and cells that stay
+### Areas and cells come and go
 
-An OblivionMP server keeps every area and cell after the last player leaves, with what it holds, so the world is
-still there when someone comes back. What does not stay is an entity a player owns: it is deleted when that player
-leaves, unless its archetype says otherwise with one of the [ownership tags](shapes.md#tags).
+An OblivionMP server holds an area or a cell only while a player is in it. After the last player leaves, the server
+saves it, with what it holds, and lets it go. When someone comes back, it is loaded from the save, so the world is still
+as they left it. While a cell is out of memory, its entities are not on the server at all: a query does not find them,
+and a lookup of the cell fails. A [resident](../Game/world-and-cells.md#residents) is the exception: it stays on the
+server, out of everyone's sight, until its cell comes back.
+
+An entity a player owns is deleted when that player leaves, unless its archetype says otherwise with one of the
+[ownership tags](shapes.md#tags).
 
 ### Putting an entity in a scope
 
@@ -112,7 +119,7 @@ Creating in a scope that has already gone throws `InvalidEntityException`.
 if (entities.TryLookup(context.Sender, out MainCharacter main)
     && entities.TryGetScope(main, out Area area))
 {
-    logger.LogInformation("{Player} is in area {Area}", context.Sender, area.AreaId);
+    logger.LogInformation("{Player} is in area {Area}", context.Sender, area.FullAreaId);
 }
 ```
 
@@ -122,7 +129,8 @@ of that kind holds the entity.
 ### Narrowing a query
 
 `InScope(scope)` walks only the entities one scope holds itself, as the census does with `InScope(area)`. An entity
-held by a cell is not held by the area around it, so narrow to the cell to find it.
+held by a cell is not held by the area around it, so narrow to the cell to find it. On the server,
+`InDimension(dimensionId)` narrows a query to one dimension's areas and cells and what they hold.
 
 ### Adding values to a scope
 
@@ -163,7 +171,7 @@ OblivionMP adds its own values to the built-in scopes the same way:
 
 | | Client | Server |
 | --- | --- | --- |
-| Scopes you see | The `World`, the area this player is in, the cells they have loaded, and every `Player`. | All of them. |
+| Scopes you see | The `World`, the dimension this player is in, the area they are in, the cells they have loaded, and every `Player`. | All of them that are in memory. |
 | Entities you see | Those held by that area and those cells, those held by any player, and those in no scope. | Every entity. |
 | Creating in a scope | `Create<T>(scope)`, owned by this player. | `Create<T>(scope)`, owned by the server, or `Create<T>(scope, owner)`. |
 
@@ -173,6 +181,7 @@ client. See [Entities and queries](entities-and-queries.md).
 ## Reference
 
 * [World](../../../api-reference/ReadyM.SDK.Archetypes.Core/ReadyM.SDK.Archetypes.Core.World.md)
+* [Dimension](../../../api-reference/ReadyM.SDK.Archetypes.Core/ReadyM.SDK.Archetypes.Core.Dimension.md)
 * [Area](../../../api-reference/ReadyM.SDK.Archetypes.Core/ReadyM.SDK.Archetypes.Core.Area.md)
 * [Cell](../../../api-reference/ReadyM.SDK.Archetypes.Core/ReadyM.SDK.Archetypes.Core.Cell.md)
 * [Player](../../../api-reference/ReadyM.SDK.Archetypes.Core/ReadyM.SDK.Archetypes.Core.Player.md)

@@ -32,10 +32,10 @@ public static class TesUnrealSpace
 
 ### <a id="ReadyM_Relay_Common_Oblivion_TesUnrealSpace_CentimetersPerTesUnit"></a> CentimetersPerTesUnit
 
-Centimeters in one game file unit.
+Centimeters in one game file unit: the game's own, 64 units to a yard of 91.44 cm.
 
 ```csharp
-public const float CentimetersPerTesUnit = 1.4285715
+public const float CentimetersPerTesUnit = 1.42875
 ```
 
 #### Field Value
@@ -83,6 +83,22 @@ public static int ToExteriorCellCoordinate(float tesCoordinate)
 #### Returns
 
  [int](https://learn.microsoft.com/dotnet/api/system.int32)
+
+### <a id="ReadyM_Relay_Common_Oblivion_TesUnrealSpace_ToTesPosition_System_Numerics_Vector3_"></a> ToTesPosition\(Vector3\)
+
+A <code>Position</code> as a position in the game files.
+
+```csharp
+public static Vector3 ToTesPosition(Vector3 unrealLocation)
+```
+
+#### Parameters
+
+`unrealLocation` [Vector3](https://learn.microsoft.com/dotnet/api/system.numerics.vector3)
+
+#### Returns
+
+ [Vector3](https://learn.microsoft.com/dotnet/api/system.numerics.vector3)
 
 ### <a id="ReadyM_Relay_Common_Oblivion_TesUnrealSpace_ToUnrealLocation_System_Numerics_Vector3_"></a> ToUnrealLocation\(Vector3\)
 

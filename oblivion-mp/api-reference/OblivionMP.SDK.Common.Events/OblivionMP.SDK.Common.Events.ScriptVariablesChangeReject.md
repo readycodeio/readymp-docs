@@ -39,4 +39,10 @@ The script runs per player, every client keeps its own variables of the ref.
 
 
 
+`NotSimulating = 4` 
+
+Another player's game simulates the npc whose script wrote them.
+
+
+
 

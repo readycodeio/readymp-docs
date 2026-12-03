@@ -57,6 +57,18 @@ public uint RefId { readonly get; set; }
 
  [uint](https://learn.microsoft.com/dotnet/api/system.uint32)
 
+### <a id="OblivionMP_SDK_Common_Events_PresenceChangeEvent_SimulatingNpc"></a> SimulatingNpc
+
+The npc whose own script made the change, as the game that simulates it names it. Null for a player's act and for a script that runs on no npc.
+
+```csharp
+public NpcLowProcess? SimulatingNpc { readonly get; set; }
+```
+
+#### Property Value
+
+ [NpcLowProcess](../OblivionMP.SDK.Common.Archetypes/OblivionMP.SDK.Common.Archetypes.NpcLowProcess.md)?
+
 ### <a id="OblivionMP_SDK_Common_Events_PresenceChangeEvent_Value"></a> Value
 
 ```csharp

@@ -6,6 +6,8 @@ description: 'The types in the OblivionMP.SDK namespace.'
 
 ### Namespaces
 
+ [OblivionMP.SDK.Common](../OblivionMP.SDK.Common/OblivionMP.SDK.Common.md)
+
  [OblivionMP.SDK.Serverside](../OblivionMP.SDK.Serverside/OblivionMP.SDK.Serverside.md)
 
  [OblivionMP.SDK.Values](../OblivionMP.SDK.Values/OblivionMP.SDK.Values.md)

@@ -42,17 +42,17 @@ public static Shape<Area> All { get; }
 
  [Shape](../ReadyM.SDK.Archetypes.Access/ReadyM.SDK.Archetypes.Access.Shape-1.md)<[Area](../ReadyM.SDK.Archetypes.Core/ReadyM.SDK.Archetypes.Core.Area.md)\>
 
-### <a id="ReadyM_SDK_Archetypes_Core_Area_Field_AreaId"></a> AreaId
+### <a id="ReadyM_SDK_Archetypes_Core_Area_Field_FullAreaId"></a> FullAreaId
 
-Names Area.AreaId.
+Names Area.FullAreaId.
 
 ```csharp
-public static Value<Area, AreaId> AreaId { get; }
+public static Value<Area, FullAreaId> FullAreaId { get; }
 ```
 
 #### Property Value
 
- [Value](../ReadyM.SDK.Archetypes.Access/ReadyM.SDK.Archetypes.Access.Value-2.md)<[Area](../ReadyM.SDK.Archetypes.Core/ReadyM.SDK.Archetypes.Core.Area.md), AreaId\>
+ [Value](../ReadyM.SDK.Archetypes.Access/ReadyM.SDK.Archetypes.Access.Value-2.md)<[Area](../ReadyM.SDK.Archetypes.Core/ReadyM.SDK.Archetypes.Core.Area.md), FullAreaId\>
 
 ### <a id="ReadyM_SDK_Archetypes_Core_Area_Field_MasterClient"></a> MasterClient
 
