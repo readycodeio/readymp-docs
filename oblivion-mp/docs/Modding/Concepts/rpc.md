@@ -199,7 +199,7 @@ instead.
 
 | | Client | Server |
 | --- | --- | --- |
-| Handler parameters | The message's parameters. Client-to-clients handlers get the sender's `PlayerId` first. | An `RpcContext` first, whose `Sender` is the player who sent it and whose `Dimension` is the [dimension](../Game/dimensions.md) they are in. |
+| Handler parameters | The message's parameters. Client-to-clients handlers get the sender's `PlayerId` first. | An `RpcContext` first, whose `Sender` is the player who sent it and whose `Dimension` is the [dimension](dimensions.md) they are in. |
 | Sending | `SendX(...)` goes to the server, or to the clients the `RelayMode` picks. | `SendX(recipient, ...)` goes to one player. |
 | Messages it never sees | `[ClientToServer]` | `[ServerToClient]` and `[ClientToClients]` |
 

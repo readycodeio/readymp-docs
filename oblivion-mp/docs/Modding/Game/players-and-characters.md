@@ -290,7 +290,7 @@ the server's own interface, not the client's `IPlayers` above, and you ask for i
 | `Kick(playerId)` | Disconnects the player at once. They cannot rejoin until they restart the game. |
 | `GetReadyMId(playerId)` | The id of the player's ReadyM account, or `null` if the server has not seen them since it started. |
 | `GetCurrentArea(playerId)` | The area the player stands in, as a `FullAreaId`, or `null` while they are in none. |
-| `InArea(fullAreaId)` | The players in one [dimension](dimensions.md)'s copy of an area. `InArea(areaId)` counts every dimension. |
+| `InArea(fullAreaId)` | The players in one [dimension](../Concepts/dimensions.md)'s copy of an area. `InArea(areaId)` counts every dimension. |
 | `InCell(fullCellId)` | The players who have one dimension's copy of a cell loaded. `InCell(areaId, cellId)` counts every dimension. |
 
 A `PlayerId` is only good for one connection. The account id stays the same across reconnects, server restarts and
@@ -327,7 +327,7 @@ be an interior or an exterior world space, near or far. Every move goes through 
 and a move asked for during a load runs after it.
 
 A spawn point is where a character starts after every load of the world: joining the server, a rebirth, a
-[dimension](dimensions.md) change, and a world reload. Without one, a character starts where the world save
+[dimension](../Concepts/dimensions.md) change, and a world reload. Without one, a character starts where the world save
 OblivionMP ships with puts it. Ask for
 [`SpawnPoints`](../../../api-reference/OblivionMP.SDK.Serverside.World/OblivionMP.SDK.Serverside.World.SpawnPoints.md)
 in a constructor: `Set(main, spawnPoint)` gives a character one, `Set(main, null)` takes it away, and `Get(main)` reads

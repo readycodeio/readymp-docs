@@ -80,11 +80,11 @@ delays the whole tick, so keep them short. If a handler throws, the server logs 
 | `OnPlayerActivatedCell` | player, cell | Any player loads a cell, the first one included. For the first one it comes after `OnCellCreated`. |
 | `OnPlayerDeactivatedCell` | player, cell | Any player unloads a cell. |
 | `OnCellDeleted` | the `Cell` | No player has a cell loaded any more, and the server saves it and lets it go. |
-| `OnPlayerDimensionChanged` | player, from, to | A player's [dimension](dimensions.md) changes. It fires while the player still stands where they were. |
+| `OnPlayerDimensionChanged` | player, from, to | A player's [dimension](../Concepts/dimensions.md) changes. It fires while the player still stands where they were. |
 | `OnEntityDimensionChanged` | entity, from, to | An entity has moved to another dimension, such as an NPC following a player. |
 
 An area is a world space. A cell is one of the pieces of an area a player has loaded around them. Every
-[dimension](dimensions.md) has its own copy of an area, so the area events hand you a `FullAreaId`, which holds the
+[dimension](../Concepts/dimensions.md) has its own copy of an area, so the area events hand you a `FullAreaId`, which holds the
 dimension and the area, and the cell events a `FullCellId`, which holds the cell as well. See
 [Scopes](../Concepts/scopes.md) and [World and cells](world-and-cells.md).
 

@@ -59,7 +59,7 @@ Because the same area can exist in several dimensions, areas and cells are named
 | `FullAreaId` | A `DimensionId` and an `AreaId`. `FullAreaId.InMain(areaId)` is the area in the main dimension. |
 | `FullCellId` | A `DimensionId`, an `AreaId` and a `CellId`. Its `Area` member is the `FullAreaId`. |
 
-See [Identity](../Concepts/identity.md).
+See [Identity](identity.md).
 
 ### Creating one
 
@@ -98,7 +98,7 @@ that area comes from. That is how leaving an instance puts a player back in the 
 | `GetCurrentDimension(player)` | The dimension of the area the player stands in, which is what they see. |
 | `GetEntityDimension(entity)` | An entity's dimension. `DimensionId.Shared` for an entity every dimension shares. |
 
-After a dimension change the player's character starts at its [spawn point](players-and-characters.md#moving-players),
+After a dimension change the player's character starts at its [spawn point](../Game/players-and-characters.md#moving-players),
 if it has one.
 
 ### NPCs and other entities
@@ -122,8 +122,8 @@ Lookups and queries that take a dimension see only that one, and those that take
 
 Handlers already know their dimension:
 
-* an [RPC handler](../Concepts/rpc.md) reads the sender's from `context.Dimension`;
-* a server [networked event](../Concepts/networked-events.md) handler reads the event's from `ctx.Dimension`, with
+* an [RPC handler](rpc.md) reads the sender's from `context.Dimension`;
+* a server [networked event](networked-events.md) handler reads the event's from `ctx.Dimension`, with
   `using ReadyM.SDK.Server.Dimensions;`.
 
 Pass it on to the lookups above. A networked event raised by the server goes to the dimension of its subject.
@@ -132,7 +132,7 @@ main one.
 
 ### Server events
 
-[`IServerEvents`](server-events.md) has two events for dimensions:
+[`IServerEvents`](../Game/server-events.md) has two events for dimensions:
 
 | Event | Hands you | Fires when |
 | --- | --- | --- |

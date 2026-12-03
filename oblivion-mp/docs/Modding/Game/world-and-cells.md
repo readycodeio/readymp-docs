@@ -53,7 +53,7 @@ public sealed partial class Whereabouts(IEntities entities)
 
 A cell is named in full by a `FullCellId`, its area and its cell id together:
 `new FullCellId(area.FullAreaId, OblivionCellIds.Exterior(3, -2))`. An area's id carries the
-[dimension](dimensions.md) it is in, since every dimension has its own copy of an area. The player whose game runs a
+[dimension](../Concepts/dimensions.md) it is in, since every dimension has its own copy of an area. The player whose game runs a
 cell is its master client, `cell.MasterClient`. [Scopes](../Concepts/scopes.md) and
 [Identity](../Concepts/identity.md) explain areas, cells and their ids in general.
 

@@ -163,7 +163,7 @@ events.Raise(new WaveEvent { Character = me });
 On the server, `RaiseAs(playerId, e)` raises an event as though that player had, which is how a server-side bot acts
 like a player. The policy check is skipped, and handlers cannot tell it from the player's own event.
 
-An event belongs to a [dimension](../Game/dimensions.md): the one its raiser is in, or for an event the server raises,
+An event belongs to a [dimension](dimensions.md): the one its raiser is in, or for an event the server raises,
 its subject's. Only that dimension's players receive it. A server event with no subject goes to the main dimension;
 `RaiseIn(dimensionId, e)` raises it in another. A server handler reads the event's dimension from `ctx.Dimension`,
 with `using ReadyM.SDK.Server.Dimensions;`, and passes it to the lookups that take one.
