@@ -132,7 +132,7 @@ Read it to learn:
 * [Mod entry and config](Getting-started/mod-entry-and-config.md): reading data shipped in the mod's own folder
   through `ModDirectory`, and registering a singleton in `Init` for services to share.
 * [Services](Getting-started/services.md): services that implement the SDK's `ICellSeeder`, `IWorldSeeder` and
-  `IDimensionSeeder`, which the server calls for a new cell, a new world and a new [dimension](Game/dimensions.md).
+  `IDimensionSeeder`, which the server calls for a new cell, a new world and a new [dimension](Concepts/dimensions.md).
 * [Entities and queries](Concepts/entities-and-queries.md) and [Scopes](Concepts/scopes.md): creating entities in a
   cell's scope.
 * [World seeding](Advanced/world-seeding.md): the entities a seeded cell holds.

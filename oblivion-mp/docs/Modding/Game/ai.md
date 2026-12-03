@@ -136,7 +136,7 @@ cell, opens its shop, and runs its script. The game calls this low process. Obli
 
 Every NPC the game runs this way has an
 [`NpcLowProcess`](../../../api-reference/OblivionMP.SDK.Common.Archetypes/OblivionMP.SDK.Common.Archetypes.NpcLowProcess.md)
-entity, one per [dimension](dimensions.md), which every player in that dimension holds whether or not the NPC is near
+entity, one per [dimension](../Concepts/dimensions.md), which every player in that dimension holds whether or not the NPC is near
 them. It carries the NPC's `RefId`, its `BaseId`, its script variables and the count of random rolls its script has
 made (`RollIndex`), so every game continues the same sequence. Look one up by the same ref id as the NPC.
 

@@ -59,7 +59,7 @@ them, look them up and read their values the same way:
 | Shape | In Oblivion | Exists | Who sees what it holds | Its own values |
 | --- | --- | --- | --- | --- |
 | `World` | The whole session. | One, from server start to shutdown. | Every player. | None of its own. |
-| `Dimension` | One copy of the world. See [Dimensions](../Game/dimensions.md). | The main one from server start, and one for each dimension a mod creates. | The players in that dimension. | `Id` |
+| `Dimension` | One copy of the world. See [Dimensions](dimensions.md). | The main one from server start, and one for each dimension a mod creates. | The players in that dimension. | `Id` |
 | `Area` | A world space: the outer container players move around in. Two players in one area can be far apart. | One per area a player is in, per dimension. Created or loaded when the first player enters, saved and released after the last one leaves. | The players in that area. | `FullAreaId`, `MasterClient` |
 | `Cell` | The loaded piece of a world space a player is standing in, one level finer than an area. | One per cell a player has loaded, per dimension. Created or loaded when the first player loads it, saved and released after the last one unloads it. | The players who have that cell loaded. | `FullCellId`, `MasterClient` |
 | `Player` | A connected player, wherever they are. | One per player, from connecting until disconnecting. | Every player. | `PlayerId` |

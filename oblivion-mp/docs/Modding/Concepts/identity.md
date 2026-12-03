@@ -81,7 +81,7 @@ public sealed partial class RpcHandlers(ILogger logger)
 | Type | Names | Lasts | Namespace |
 | --- | --- | --- | --- |
 | `PlayerId` | One connected player. | One connection. A player who reconnects gets a new one. | `ReadyM.Api.Idents` |
-| `DimensionId` | A [dimension](../Game/dimensions.md): one copy of the world. | `DimensionId.Main` and a persistent dimension: for good. Any other: one server run. | `ReadyM.Api.Idents` |
+| `DimensionId` | A [dimension](dimensions.md): one copy of the world. | `DimensionId.Main` and a persistent dimension: for good. Any other: one server run. | `ReadyM.Api.Idents` |
 | `AreaId` | An area: an exterior world space, or one interior. | Every session, on the same game version. | `ReadyM.Api.Idents` |
 | `FullAreaId` | An area in one dimension: a `DimensionId` and an `AreaId` together. | As long as its dimension's id. | `ReadyM.Api.Idents` |
 | `CellId` | A cell within its area. | Every session, on the same game version. | `ReadyM.Api.Idents` |
@@ -123,7 +123,7 @@ use their account id from `IPlayers.GetReadyMId` on the server, as shown in
 
 OblivionMP divides the world in two levels. An **area** is an exterior world space such as Tamriel, or a single
 interior. A **cell** is a piece of an area: one grid square of an exterior, or, for an interior, the whole of it. On
-top of that, a server can run several copies of the world, its [dimensions](../Game/dimensions.md), and each has its
+top of that, a server can run several copies of the world, its [dimensions](dimensions.md), and each has its
 own copy of an area. So an `AreaId` names an area in the game's terms, and a `FullAreaId` names one dimension's copy of
 it. A `CellId` is only unique within its area, so a cell anywhere on the server is a `FullCellId`: dimension, area and
 cell together.

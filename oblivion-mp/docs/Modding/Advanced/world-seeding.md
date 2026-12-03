@@ -103,7 +103,7 @@ mixin adds two values to every [`Cell`](../../../api-reference/ReadyM.SDK.Archet
 ### Seeding the world and each dimension
 
 Some of the game's refs belong to no single cell. The seed loader creates them for every
-[dimension](../Game/dimensions.md) that seeds, the main one included, when that dimension is created:
+[dimension](../Concepts/dimensions.md) that seeds, the main one included, when that dimension is created:
 
 * **Persistent refs.** The NPCs and objects the game keeps track of wherever they are. Each becomes a
   [resident](../Game/world-and-cells.md#residents) of its cell, so it exists before anyone has been to that cell.
@@ -157,7 +157,7 @@ Change seeding values on the server. On a client they are read only.
 | Respawn a cell on the next tick | Set its `RespawnedAtGameHours` to 72 or more hours before now. |
 | Wait until a cell's world items are all there | Check the cell's `IsSeeded`. Works on the client too. |
 | Know whether objects of a form type get an entity | `SeededFormTypes.IsSeeded(formType)`. |
-| Leave a dimension's cells empty for your mod to fill | Create the dimension with `Seed` off. See [Dimensions](../Game/dimensions.md). |
+| Leave a dimension's cells empty for your mod to fill | Create the dimension with `Seed` off. See [Dimensions](../Concepts/dimensions.md). |
 
 `CellSeeding` extends `Cell`, so its values read straight off a cell. Its setters are methods, as on every mixin that
 extends another shape:

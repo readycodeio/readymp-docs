@@ -70,7 +70,7 @@ foreach (var (player, wallet) in entities.Query<Player, Wallet>())
 in the query is the quickest way to read and write it in a loop.
 
 `InScope(scope)` narrows a query to the entities one area, cell or player holds, and on the server
-`InDimension(dimensionId)` narrows it to one [dimension](../Game/dimensions.md). See [Scopes](scopes.md).
+`InDimension(dimensionId)` narrows it to one [dimension](dimensions.md). See [Scopes](scopes.md).
 
 On the server, a query walks only what is in memory. A cell no player has loaded is saved and released, and its
 entities are not there to find until a player loads it again (see
