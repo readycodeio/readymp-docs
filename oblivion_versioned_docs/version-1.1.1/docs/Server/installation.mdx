@@ -131,11 +131,11 @@ You can adjust server settings by editing the `config.json` file. In the followi
 | --- | --- | --- | --- |
 | `Server:Port` | number | `9050` | The port on which the server listens for incoming connections |
 | `Server:Password` | string | empty | Optional. When set, players must enter this password in the Launcher to join. Leave empty or omit for an open server. |
-| `Telemetry:OptOut` | boolean | `false` | Set to `true` to opt out of sending anonymous telemetry to ReadyM. Defaults to `false`. |
+| `Telemetry:Mode` | string | `Full` | What the server reports to ReadyM. `Full` includes the ReadyM account id of each player; `Basic` leaves it out. |
 | `ServerList:Enabled` | boolean | `false` | Whether to list the server on the public server list in the Launcher. |
 | `ServerList:Name` | string | empty | The server's name in the Launcher. Maximum 50 characters. |
 | `ServerList:Gamemode` | string | empty | Game mode tag, shown next to the name. Maximum 15 characters. |
-| `ServerList:MaxPlayers` | number | `64` | Maximum number of players, between 1 and 65535. Enforced when players connect. |
+| `ServerList:MaxPlayers` | number | `64` | Maximum number of players. While `ServerList:Enabled` is on, the server turns away players past it. Must be at least 1 for the server to be listed. |
 | `ServerList:PublicHost` | string | `null` | The public IP address or hostname players connect to. Required for the server to be listed. |
 | `ServerList:PublicPort` | number | `null` | The public port players connect to. Required for the server to be listed. Can differ from `Server:Port`, for example behind a port forward. |
 | `ServerList:Description` | string | empty | Optional. Short plain-text description, shown in the server's Join panel when it has no [server card](branding#server-card). Maximum 300 characters. |
