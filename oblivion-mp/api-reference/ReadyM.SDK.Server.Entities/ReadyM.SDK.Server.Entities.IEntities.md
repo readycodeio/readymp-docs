@@ -63,6 +63,170 @@ bool Delete<T>(in T shape) where T : IEntityShape, allows ref struct
 
 `T` 
 
+### <a id="ReadyM_SDK_Server_Entities_IEntities_EndResidency__1___0__"></a> EndResidency<T\>\(in T\)
+
+Makes a resident the content of the cell it stands in again.
+
+```csharp
+void EndResidency<T>(in T shape) where T : IEntityShape, allows ref struct
+```
+
+#### Parameters
+
+`shape` T
+
+#### Type Parameters
+
+`T` 
+
+#### Exceptions
+
+ [InvalidOperationException](https://learn.microsoft.com/dotnet/api/system.invalidoperationexception)
+
+The entity is not a resident, or its cell is not in memory.
+
+### <a id="ReadyM_SDK_Server_Entities_IEntities_EndResidency_ReadyM_SDK_Entities_EntityHandle__"></a> EndResidency\(in EntityHandle\)
+
+Makes a resident the content of the cell it stands in again.
+
+```csharp
+void EndResidency(in EntityHandle handle)
+```
+
+#### Parameters
+
+`handle` EntityHandle
+
+#### Exceptions
+
+ [InvalidOperationException](https://learn.microsoft.com/dotnet/api/system.invalidoperationexception)
+
+The entity is not a resident, or its cell is not in memory.
+
+### <a id="ReadyM_SDK_Server_Entities_IEntities_IsResident__1___0__"></a> IsResident<T\>\(in T\)
+
+Whether an entity is a resident.
+
+```csharp
+bool IsResident<T>(in T shape) where T : IEntityShape, allows ref struct
+```
+
+#### Parameters
+
+`shape` T
+
+#### Returns
+
+ [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
+
+#### Type Parameters
+
+`T` 
+
+### <a id="ReadyM_SDK_Server_Entities_IEntities_IsResident_ReadyM_SDK_Entities_EntityHandle__"></a> IsResident\(in EntityHandle\)
+
+Whether an entity is a resident.
+
+```csharp
+bool IsResident(in EntityHandle handle)
+```
+
+#### Parameters
+
+`handle` EntityHandle
+
+#### Returns
+
+ [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
+
+### <a id="ReadyM_SDK_Server_Entities_IEntities_MakeResident__1___0__"></a> MakeResident<T\>\(in T\)
+
+Makes an entity that is in a cell a resident: it stays on the server when its cell leaves memory and comes
+back into the cell with it, and it is saved with the world instead of with the cell.
+
+```csharp
+void MakeResident<T>(in T shape) where T : IEntityShape, allows ref struct
+```
+
+#### Parameters
+
+`shape` T
+
+#### Type Parameters
+
+`T` 
+
+#### Exceptions
+
+ [InvalidOperationException](https://learn.microsoft.com/dotnet/api/system.invalidoperationexception)
+
+The entity is not in a cell.
+
+### <a id="ReadyM_SDK_Server_Entities_IEntities_MakeResident__1___0__ReadyM_Api_Idents_FullCellId_"></a> MakeResident<T\>\(in T, FullCellId\)
+
+Makes an entity that is in no scope a resident standing in the given cell: the cell holds it while it is in
+memory, and it stays on the server, out of every player's sight, while it is not.
+
+```csharp
+void MakeResident<T>(in T shape, FullCellId cellId) where T : IEntityShape, allows ref struct
+```
+
+#### Parameters
+
+`shape` T
+
+`cellId` FullCellId
+
+#### Type Parameters
+
+`T` 
+
+#### Exceptions
+
+ [InvalidOperationException](https://learn.microsoft.com/dotnet/api/system.invalidoperationexception)
+
+The entity is in a scope, or is a resident already.
+
+### <a id="ReadyM_SDK_Server_Entities_IEntities_MakeResident_ReadyM_SDK_Entities_EntityHandle__"></a> MakeResident\(in EntityHandle\)
+
+Makes an entity that is in a cell a resident: it stays on the server when its cell leaves memory and comes
+back into the cell with it, and it is saved with the world instead of with the cell.
+
+```csharp
+void MakeResident(in EntityHandle handle)
+```
+
+#### Parameters
+
+`handle` EntityHandle
+
+#### Exceptions
+
+ [InvalidOperationException](https://learn.microsoft.com/dotnet/api/system.invalidoperationexception)
+
+The entity is not in a cell.
+
+### <a id="ReadyM_SDK_Server_Entities_IEntities_MakeResident_ReadyM_SDK_Entities_EntityHandle__ReadyM_Api_Idents_FullCellId_"></a> MakeResident\(in EntityHandle, FullCellId\)
+
+Makes an entity that is in no scope a resident standing in the given cell: the cell holds it while it is in
+memory, and it stays on the server, out of every player's sight, while it is not.
+
+```csharp
+void MakeResident(in EntityHandle handle, FullCellId cellId)
+```
+
+#### Parameters
+
+`handle` EntityHandle
+
+`cellId` FullCellId
+
+#### Exceptions
+
+ [InvalidOperationException](https://learn.microsoft.com/dotnet/api/system.invalidoperationexception)
+
+The entity is in a scope, or is a resident already.
+
 ### <a id="ReadyM_SDK_Server_Entities_IEntities_Query__1"></a> Query<T\>\(\)
 
 Iterate over every entity of a given archetype or containting a given mixin.

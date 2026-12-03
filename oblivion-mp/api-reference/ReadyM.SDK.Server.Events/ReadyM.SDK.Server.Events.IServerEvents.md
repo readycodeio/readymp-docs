@@ -1,13 +1,14 @@
 ---
 title: 'Interface IServerEvents'
-description: 'The server''s events: players connecting and moving, and areas and cells coming and going.'
+description: 'The server''s events: players connecting and moving, and areas and cells coming and going. An area or cell event names it by its full id, which holds its dimension.'
 ---
 # Interface IServerEvents
 
 Namespace: [ReadyM.SDK.Server.Events](../ReadyM.SDK.Server.Events/ReadyM.SDK.Server.Events.md)  
 Assembly: ReadyM.SDK.Server.dll  
 
-The server's events: players connecting and moving, and areas and cells coming and going.
+The server's events: players connecting and moving, and areas and cells coming and going. An area or cell event
+names it by its full id, which holds its dimension.
 
 ```csharp
 public interface IServerEvents
@@ -61,6 +62,18 @@ event Action<Cell>? OnCellDeleted
 
  [Action](https://learn.microsoft.com/dotnet/api/system.action-1)<Cell\>?
 
+### <a id="ReadyM_SDK_Server_Events_IServerEvents_OnEntityDimensionChanged"></a> OnEntityDimensionChanged
+
+Fires when an entity has moved from one dimension to another: entity, from, to.
+
+```csharp
+event Action<EntityHandle, DimensionId, DimensionId>? OnEntityDimensionChanged
+```
+
+#### Event Type
+
+ [Action](https://learn.microsoft.com/dotnet/api/system.action-3)<EntityHandle, DimensionId, DimensionId\>?
+
 ### <a id="ReadyM_SDK_Server_Events_IServerEvents_OnPlayerActivatedCell"></a> OnPlayerActivatedCell
 
 Fires when any player loads a cell, the first one included.
@@ -97,41 +110,54 @@ event Action<PlayerId, FullCellId>? OnPlayerDeactivatedCell
 
  [Action](https://learn.microsoft.com/dotnet/api/system.action-2)<PlayerId, FullCellId\>?
 
+### <a id="ReadyM_SDK_Server_Events_IServerEvents_OnPlayerDimensionChanged"></a> OnPlayerDimensionChanged
+
+Fires when a player's dimension changes: player, from, to. Raised
+while the player still stands where they were.
+
+```csharp
+event Action<PlayerId, DimensionId, DimensionId>? OnPlayerDimensionChanged
+```
+
+#### Event Type
+
+ [Action](https://learn.microsoft.com/dotnet/api/system.action-3)<PlayerId, DimensionId, DimensionId\>?
+
 ### <a id="ReadyM_SDK_Server_Events_IServerEvents_OnPlayerDisconnected"></a> OnPlayerDisconnected
 
 Fires when a player has left or dropped, after they left their area.
 
 ```csharp
-event Action<Player, Guid, DisconnectReason>? OnPlayerDisconnected
+event Action<Player, Guid, DisconnectReason?>? OnPlayerDisconnected
 ```
 
 #### Event Type
 
- [Action](https://learn.microsoft.com/dotnet/api/system.action-3)<Player, [Guid](https://learn.microsoft.com/dotnet/api/system.guid), DisconnectReason\>?
+ [Action](https://learn.microsoft.com/dotnet/api/system.action-3)<Player, [Guid](https://learn.microsoft.com/dotnet/api/system.guid), DisconnectReason?\>?
 
 ### <a id="ReadyM_SDK_Server_Events_IServerEvents_OnPlayerJoinedArea"></a> OnPlayerJoinedArea
 
 Fires when any player enters an area, the first one included.
 
 ```csharp
-event Action<PlayerId, AreaId>? OnPlayerJoinedArea
+event Action<PlayerId, FullAreaId>? OnPlayerJoinedArea
 ```
 
 #### Event Type
 
- [Action](https://learn.microsoft.com/dotnet/api/system.action-2)<PlayerId, AreaId\>?
+ [Action](https://learn.microsoft.com/dotnet/api/system.action-2)<PlayerId, FullAreaId\>?
 
 ### <a id="ReadyM_SDK_Server_Events_IServerEvents_OnPlayerLeftArea"></a> OnPlayerLeftArea
 
 Fires when any player leaves an area.
 
 ```csharp
-event Action<PlayerId, AreaId>? OnPlayerLeftArea
+event Action<PlayerId, FullAreaId>? OnPlayerLeftArea
 ```
 
 #### Event Type
 
- [Action](https://learn.microsoft.com/dotnet/api/system.action-2)<PlayerId, AreaId\>?
+ [Action](https://learn.microsoft.com/dotnet/api/system.action-2)<PlayerId, FullAreaId\>?
 
 ### <a id="ReadyM_SDK_Server_Events_IServerEvents_OnWorldCreated"></a> OnWorldCreated
 

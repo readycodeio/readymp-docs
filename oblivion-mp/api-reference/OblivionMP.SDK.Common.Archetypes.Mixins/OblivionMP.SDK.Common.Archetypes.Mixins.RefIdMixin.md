@@ -31,6 +31,31 @@ IEntityShape
 
 ## Properties
 
+### <a id="OblivionMP_SDK_Common_Archetypes_Mixins_RefIdMixin_IsAwayFromOrigin"></a> IsAwayFromOrigin
+
+Whether it is away from its origin dimension, under a server ref.
+
+```csharp
+public bool IsAwayFromOrigin { get; }
+```
+
+#### Property Value
+
+ [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
+
+### <a id="OblivionMP_SDK_Common_Archetypes_Mixins_RefIdMixin_OriginalRefId"></a> OriginalRefId
+
+The placed ref it has in its origin dimension, while it is away from there under a server ref. 0 while it holds
+its own ref.
+
+```csharp
+public uint OriginalRefId { get; set; }
+```
+
+#### Property Value
+
+ [uint](https://learn.microsoft.com/dotnet/api/system.uint32)
+
 ### <a id="OblivionMP_SDK_Common_Archetypes_Mixins_RefIdMixin_RefId"></a> RefId
 
 The ref id of this placed object or actor.

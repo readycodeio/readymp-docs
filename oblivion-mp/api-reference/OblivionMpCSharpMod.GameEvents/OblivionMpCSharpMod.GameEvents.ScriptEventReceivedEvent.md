@@ -61,6 +61,16 @@ public ScriptEventKind Kind
 
  ScriptEventKind
 
+### <a id="OblivionMpCSharpMod_GameEvents_ScriptEventReceivedEvent_PlayerRefId"></a> PlayerRefId
+
+```csharp
+public uint PlayerRefId
+```
+
+#### Field Value
+
+ [uint](https://learn.microsoft.com/dotnet/api/system.uint32)
+
 ### <a id="OblivionMpCSharpMod_GameEvents_ScriptEventReceivedEvent_RefId"></a> RefId
 
 ```csharp

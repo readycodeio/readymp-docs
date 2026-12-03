@@ -441,6 +441,18 @@ public bool InCombatStance { get; set; }
 
  [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
 
+### <a id="OblivionMP_SDK_Common_Archetypes_ServerSummon_IsAwayFromOrigin"></a> IsAwayFromOrigin
+
+Whether it is away from its origin dimension, under a server ref.
+
+```csharp
+public bool IsAwayFromOrigin { get; }
+```
+
+#### Property Value
+
+ [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
+
 ### <a id="OblivionMP_SDK_Common_Archetypes_ServerSummon_IsDead"></a> IsDead
 
 Whether the character is dead.
@@ -637,6 +649,21 @@ public NativeString256 MeleeSequenceName { get; set; }
 
  NativeString256
 
+### <a id="OblivionMP_SDK_Common_Archetypes_ServerSummon_Mode"></a> Mode
+
+The movement mode on the owner's game. A copy on another game flies while this is
+**Flying** and falls back to the ground once it is not.
+A mod's write is given to the game as it is, on the game the mod runs in. The engine still leaves walking
+without a floor, falling on landing and swimming out of water on its next tick.
+
+```csharp
+public MovementMode Mode { get; set; }
+```
+
+#### Property Value
+
+ MovementMode
+
 ### <a id="OblivionMP_SDK_Common_Archetypes_ServerSummon_MontageName"></a> MontageName
 
 The name of the animation montage playing.
@@ -673,6 +700,19 @@ public bool OrientRotationToMovement { get; set; }
 
  [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
 
+### <a id="OblivionMP_SDK_Common_Archetypes_ServerSummon_OriginalRefId"></a> OriginalRefId
+
+The placed ref it has in its origin dimension, while it is away from there under a server ref. 0 while it holds
+its own ref.
+
+```csharp
+public uint OriginalRefId { get; set; }
+```
+
+#### Property Value
+
+ [uint](https://learn.microsoft.com/dotnet/api/system.uint32)
+
 ### <a id="OblivionMP_SDK_Common_Archetypes_ServerSummon_ParentCellKind"></a> ParentCellKind
 
 Whether the cell is an interior or an exterior, or <code>Unknown</code> before the game has said.
@@ -708,6 +748,18 @@ public int ParentCellY { get; set; }
 #### Property Value
 
  [int](https://learn.microsoft.com/dotnet/api/system.int32)
+
+### <a id="OblivionMP_SDK_Common_Archetypes_ServerSummon_Pitch"></a> Pitch
+
+The pitch, in degrees. Zero unless the entity rests tilted.
+
+```csharp
+public float Pitch { get; set; }
+```
+
+#### Property Value
+
+ [float](https://learn.microsoft.com/dotnet/api/system.single)
 
 ### <a id="OblivionMP_SDK_Common_Archetypes_ServerSummon_Position"></a> Position
 
@@ -780,6 +832,42 @@ public PlayerId Requester { get; set; }
 #### Property Value
 
  PlayerId
+
+### <a id="OblivionMP_SDK_Common_Archetypes_ServerSummon_Rider"></a> Rider
+
+The player whose game runs the ride, **Invalid** when nobody rides.
+
+```csharp
+public PlayerId Rider { get; set; }
+```
+
+#### Property Value
+
+ PlayerId
+
+### <a id="OblivionMP_SDK_Common_Archetypes_ServerSummon_RiderRefId"></a> RiderRefId
+
+The npc in the saddle, 0 when a player rides.
+
+```csharp
+public uint RiderRefId { get; set; }
+```
+
+#### Property Value
+
+ [uint](https://learn.microsoft.com/dotnet/api/system.uint32)
+
+### <a id="OblivionMP_SDK_Common_Archetypes_ServerSummon_Roll"></a> Roll
+
+The roll, in degrees. Zero unless the entity rests tilted.
+
+```csharp
+public float Roll { get; set; }
+```
+
+#### Property Value
+
+ [float](https://learn.microsoft.com/dotnet/api/system.single)
 
 ### <a id="OblivionMP_SDK_Common_Archetypes_ServerSummon_Rotation"></a> Rotation
 

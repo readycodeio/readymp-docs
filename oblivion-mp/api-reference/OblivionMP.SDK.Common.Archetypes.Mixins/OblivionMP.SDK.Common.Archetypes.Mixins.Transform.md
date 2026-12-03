@@ -31,6 +31,18 @@ IEntityShape
 
 ## Properties
 
+### <a id="OblivionMP_SDK_Common_Archetypes_Mixins_Transform_Pitch"></a> Pitch
+
+The pitch, in degrees. Zero unless the entity rests tilted.
+
+```csharp
+public float Pitch { get; set; }
+```
+
+#### Property Value
+
+ [float](https://learn.microsoft.com/dotnet/api/system.single)
+
 ### <a id="OblivionMP_SDK_Common_Archetypes_Mixins_Transform_Position"></a> Position
 
 The position in the game's world space, in centimeters.
@@ -42,6 +54,18 @@ public Vector3 Position { get; set; }
 #### Property Value
 
  [Vector3](https://learn.microsoft.com/dotnet/api/system.numerics.vector3)
+
+### <a id="OblivionMP_SDK_Common_Archetypes_Mixins_Transform_Roll"></a> Roll
+
+The roll, in degrees. Zero unless the entity rests tilted.
+
+```csharp
+public float Roll { get; set; }
+```
+
+#### Property Value
+
+ [float](https://learn.microsoft.com/dotnet/api/system.single)
 
 ### <a id="OblivionMP_SDK_Common_Archetypes_Mixins_Transform_Rotation"></a> Rotation
 

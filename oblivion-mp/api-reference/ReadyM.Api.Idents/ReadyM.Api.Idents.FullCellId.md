@@ -1,15 +1,15 @@
 ---
 title: 'Struct FullCellId'
-description: 'Fully identifies a cell across the whole game world by pairing it with its parent area. A CellId only has to be unique within its parent AreaId, so a cell can only be uniquely identified by the (AreaId, CellId) pair represented by this struct.'
+description: 'Fully identifies a cell across the whole server: its dimension, its parent area and the cell. A CellId only has to be unique within its parent AreaId, and an area within its dimension, so a cell is only uniquely identified by all three.'
 ---
 # Struct FullCellId
 
 Namespace: [ReadyM.Api.Idents](../ReadyM.Api.Idents/ReadyM.Api.Idents.md)  
 Assembly: ReadyM.Api.dll  
 
-Fully identifies a cell across the whole game world by pairing it with its parent area.
-A **CellId** only has to be unique within its parent **AreaId**, so a cell can only be
-uniquely identified by the (**AreaId**, **CellId**) pair represented by this struct.
+Fully identifies a cell across the whole server: its dimension, its parent area and the cell.
+A **CellId** only has to be unique within its parent **AreaId**, and an area within its
+dimension, so a cell is only uniquely identified by all three.
 
 ```csharp
 public struct FullCellId : INetSerializable, IEquatable<FullCellId>
@@ -37,19 +37,45 @@ Cells are only used in OblivionMP for now. WukongMP does not use cells.
 
 ## Constructors
 
-### <a id="ReadyM_Api_Idents_FullCellId__ctor_ReadyM_Api_Idents_AreaId_ReadyM_Api_Idents_CellId_"></a> FullCellId\(AreaId, CellId\)
+### <a id="ReadyM_Api_Idents_FullCellId__ctor_ReadyM_Api_Idents_DimensionId_ReadyM_Api_Idents_AreaId_ReadyM_Api_Idents_CellId_"></a> FullCellId\(DimensionId, AreaId, CellId\)
 
 ```csharp
-public FullCellId(AreaId areaId, CellId cellId)
+public FullCellId(DimensionId dimension, AreaId areaId, CellId cellId)
 ```
 
 #### Parameters
+
+`dimension` [DimensionId](../ReadyM.Api.Idents/ReadyM.Api.Idents.DimensionId.md)
 
 `areaId` [AreaId](../ReadyM.Api.Idents/ReadyM.Api.Idents.AreaId.md)
 
 `cellId` [CellId](../ReadyM.Api.Idents/ReadyM.Api.Idents.CellId.md)
 
+### <a id="ReadyM_Api_Idents_FullCellId__ctor_ReadyM_Api_Idents_FullAreaId_ReadyM_Api_Idents_CellId_"></a> FullCellId\(FullAreaId, CellId\)
+
+```csharp
+public FullCellId(FullAreaId area, CellId cellId)
+```
+
+#### Parameters
+
+`area` [FullAreaId](../ReadyM.Api.Idents/ReadyM.Api.Idents.FullAreaId.md)
+
+`cellId` [CellId](../ReadyM.Api.Idents/ReadyM.Api.Idents.CellId.md)
+
 ## Properties
+
+### <a id="ReadyM_Api_Idents_FullCellId_Area"></a> Area
+
+The cell's area, in its dimension.
+
+```csharp
+public FullAreaId Area { get; }
+```
+
+#### Property Value
+
+ [FullAreaId](../ReadyM.Api.Idents/ReadyM.Api.Idents.FullAreaId.md)
 
 ### <a id="ReadyM_Api_Idents_FullCellId_AreaId"></a> AreaId
 
@@ -70,6 +96,16 @@ public CellId CellId { get; }
 #### Property Value
 
  [CellId](../ReadyM.Api.Idents/ReadyM.Api.Idents.CellId.md)
+
+### <a id="ReadyM_Api_Idents_FullCellId_Dimension"></a> Dimension
+
+```csharp
+public DimensionId Dimension { get; }
+```
+
+#### Property Value
+
+ [DimensionId](../ReadyM.Api.Idents/ReadyM.Api.Idents.DimensionId.md)
 
 ## Methods
 

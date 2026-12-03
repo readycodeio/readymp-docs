@@ -30,19 +30,19 @@ public static class SpawnerCell
 
 ## Methods
 
-### <a id="OblivionMP_SDK_Serverside_Spawners_SpawnerCell_ToFullCellId_OblivionMP_SDK_Common_Archetypes_Mixins_ParentCell__ReadyM_Api_Idents_AreaId_"></a> ToFullCellId\(in ParentCell, AreaId\)
+### <a id="OblivionMP_SDK_Serverside_Spawners_SpawnerCell_ToFullCellId_OblivionMP_SDK_Common_Archetypes_Mixins_ParentCell__ReadyM_Api_Idents_FullAreaId_"></a> ToFullCellId\(in ParentCell, FullAreaId\)
 
 The id of this cell in <code class="paramref">area</code>; throws for a cell of unknown kind.
 
 ```csharp
-public static FullCellId ToFullCellId(this in ParentCell parentCell, AreaId area)
+public static FullCellId ToFullCellId(this in ParentCell parentCell, FullAreaId area)
 ```
 
 #### Parameters
 
 `parentCell` ParentCell
 
-`area` AreaId
+`area` FullAreaId
 
 #### Returns
 

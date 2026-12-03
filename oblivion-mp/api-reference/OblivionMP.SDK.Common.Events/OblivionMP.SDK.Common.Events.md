@@ -17,6 +17,11 @@ A server raise leaves the actor null and reaches any door with **Script**.
 
  [HealthChangedEvent](../OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.HealthChangedEvent.md)
 
+ [HorseDismountRequestedEvent](../OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.HorseDismountRequestedEvent.md)
+
+A player asks to get off the horse. The player's own game starts the dismount once the server agrees.
+A rider thrown off (death, paralysis, fast travel) does not ask.
+
  [HorseDismountedEvent](../OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.HorseDismountedEvent.md)
 
 A character got off its horse.
@@ -24,6 +29,10 @@ A character got off its horse.
  [HorseMountRequestedEvent](../OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.HorseMountRequestedEvent.md)
 
 A character starts mounting a horse. The server names it as the rider and moves the horse to the rider's client.
+
+ [HorseMountedEvent](../OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.HorseMountedEvent.md)
+
+A character finished getting on its horse and sits in the saddle.
 
  [ItemTransferEvent](../OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.ItemTransferEvent.md)
 
@@ -52,6 +61,10 @@ A script moved a ref within its cell, as the block's owner reports it. The resul
 
 A character ate or drank an item.
 
+ [PlayerTeleportEvent](../OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.PlayerTeleportEvent.md)
+
+The server moves a player to a position in any area. Every move loads. A request arriving during a load runs after it.
+
  [PresenceChangeEvent](../OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.PresenceChangeEvent.md)
 
 A script enabled, disabled or destroyed a ref, as the block's owner reports it. The result is the ref's presence.
@@ -67,7 +80,7 @@ A player picked a button in a script's message box. The others hand the same but
 
  [ScriptDialogueResultEvent](../OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.ScriptDialogueResultEvent.md)
 
-A dialogue response ran its result script. The others run the same script with the talker's copy as the player.
+A dialogue response ran its result script. The others run the same script with **Player**'s copy as the player.
 
  [ScriptHitEvent](../OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.ScriptHitEvent.md)
 
@@ -87,7 +100,8 @@ An actor stepped out of a scripted trigger.
 
  [ScriptVariablesChangeEvent](../OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.ScriptVariablesChangeEvent.md)
 
-A script wrote its variables on a ref, as the block's owner reports them. The result is the ref's script variables.
+A script wrote variables on a ref, as the block's owner reports them: the ones that changed, the ref keeps the rest.
+The result is the ref's script variables.
 
  [SequenceChangeEvent](../OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.SequenceChangeEvent.md)
 
@@ -116,11 +130,19 @@ A character got up from the furniture it was docked to.
 
  [WeatherChangeEvent](../OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.WeatherChangeEvent.md)
 
+ [WorldReloadEvent](../OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.WorldReloadEvent.md)
+
+The server asks a player's game to reload its world.
+
 ### Enums
 
  [DoorTransitionReject](../OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.DoorTransitionReject.md)
 
 Why a door transition is refused.
+
+ [HorseDismountReject](../OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.HorseDismountReject.md)
+
+Why a player may not get off the horse.
 
  [HorseMountReject](../OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.HorseMountReject.md)
 

@@ -55,18 +55,6 @@ public bool IsOwnedByMerchant { get; set; }
 
  [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
 
-### <a id="OblivionMP_SDK_Common_Archetypes_Mixins_ContainerTemplateMixin_IsRollPending"></a> IsRollPending
-
-Whether the container waits to be refilled from this record.
-
-```csharp
-public bool IsRollPending { get; set; }
-```
-
-#### Property Value
-
- [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
-
 ### <a id="OblivionMP_SDK_Common_Archetypes_Mixins_ContainerTemplateMixin_ItemsCount"></a> ItemsCount
 
 ```csharp

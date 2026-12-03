@@ -1,13 +1,14 @@
 ---
 title: 'Struct ScriptVariablesChangeEvent'
-description: 'A script wrote its variables on a ref, as the block''s owner reports them. The result is the ref''s script variables.'
+description: 'A script wrote variables on a ref, as the block''s owner reports them: the ones that changed, the ref keeps the rest. The result is the ref''s script variables.'
 ---
 # Struct ScriptVariablesChangeEvent
 
 Namespace: [OblivionMP.SDK.Common.Events](../OblivionMP.SDK.Common.Events/OblivionMP.SDK.Common.Events.md)  
 Assembly: OblivionMP.SDK.Common.dll  
 
-A script wrote its variables on a ref, as the block's owner reports them. The result is the ref's script variables.
+A script wrote variables on a ref, as the block's owner reports them: the ones that changed, the ref keeps the rest.
+The result is the ref's script variables.
 
 ```csharp
 [NetworkedEvent(EventScope.Server, Policy.Anyone, Reject = typeof(ScriptVariablesChangeReject))]
@@ -56,6 +57,18 @@ public FormId Script { readonly get; set; }
 #### Property Value
 
  FormId
+
+### <a id="OblivionMP_SDK_Common_Events_ScriptVariablesChangeEvent_SimulatingNpc"></a> SimulatingNpc
+
+The npc whose own script wrote them, as the game that simulates it names it. Null for a player's act and for a script that runs on no npc.
+
+```csharp
+public NpcLowProcess? SimulatingNpc { readonly get; set; }
+```
+
+#### Property Value
+
+ [NpcLowProcess](../OblivionMP.SDK.Common.Archetypes/OblivionMP.SDK.Common.Archetypes.NpcLowProcess.md)?
 
 ### <a id="OblivionMP_SDK_Common_Events_ScriptVariablesChangeEvent_Variables"></a> Variables
 

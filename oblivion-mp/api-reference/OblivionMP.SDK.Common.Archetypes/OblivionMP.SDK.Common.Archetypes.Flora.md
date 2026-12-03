@@ -63,6 +63,18 @@ public PlayerId HarvestedBy { get; set; }
 
  PlayerId
 
+### <a id="OblivionMP_SDK_Common_Archetypes_Flora_IsAwayFromOrigin"></a> IsAwayFromOrigin
+
+Whether it is away from its origin dimension, under a server ref.
+
+```csharp
+public bool IsAwayFromOrigin { get; }
+```
+
+#### Property Value
+
+ [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
+
 ### <a id="OblivionMP_SDK_Common_Archetypes_Flora_IsDestroyed"></a> IsDestroyed
 
 Whether a script marked the object destroyed, which keeps it from activating.
@@ -109,6 +121,31 @@ public bool IsValid { get; }
 
  [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
 
+### <a id="OblivionMP_SDK_Common_Archetypes_Flora_OriginalRefId"></a> OriginalRefId
+
+The placed ref it has in its origin dimension, while it is away from there under a server ref. 0 while it holds
+its own ref.
+
+```csharp
+public uint OriginalRefId { get; set; }
+```
+
+#### Property Value
+
+ [uint](https://learn.microsoft.com/dotnet/api/system.uint32)
+
+### <a id="OblivionMP_SDK_Common_Archetypes_Flora_Pitch"></a> Pitch
+
+The pitch, in degrees. Zero unless the entity rests tilted.
+
+```csharp
+public float Pitch { get; set; }
+```
+
+#### Property Value
+
+ [float](https://learn.microsoft.com/dotnet/api/system.single)
+
 ### <a id="OblivionMP_SDK_Common_Archetypes_Flora_Position"></a> Position
 
 The position in the game's world space, in centimeters.
@@ -132,6 +169,18 @@ public uint RefId { get; set; }
 #### Property Value
 
  [uint](https://learn.microsoft.com/dotnet/api/system.uint32)
+
+### <a id="OblivionMP_SDK_Common_Archetypes_Flora_Roll"></a> Roll
+
+The roll, in degrees. Zero unless the entity rests tilted.
+
+```csharp
+public float Roll { get; set; }
+```
+
+#### Property Value
+
+ [float](https://learn.microsoft.com/dotnet/api/system.single)
 
 ### <a id="OblivionMP_SDK_Common_Archetypes_Flora_Rotation"></a> Rotation
 

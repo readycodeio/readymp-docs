@@ -35,6 +35,16 @@ public FullCellId Cell
 
  FullCellId
 
+### <a id="ReadyM_Relay_Common_Oblivion_Rpc_ItemPlacement_Pitch"></a> Pitch
+
+```csharp
+public float Pitch
+```
+
+#### Field Value
+
+ [float](https://learn.microsoft.com/dotnet/api/system.single)
+
 ### <a id="ReadyM_Relay_Common_Oblivion_Rpc_ItemPlacement_Position"></a> Position
 
 ```csharp
@@ -44,6 +54,16 @@ public Vector3 Position
 #### Field Value
 
  [Vector3](https://learn.microsoft.com/dotnet/api/system.numerics.vector3)
+
+### <a id="ReadyM_Relay_Common_Oblivion_Rpc_ItemPlacement_Roll"></a> Roll
+
+```csharp
+public float Roll
+```
+
+#### Field Value
+
+ [float](https://learn.microsoft.com/dotnet/api/system.single)
 
 ### <a id="ReadyM_Relay_Common_Oblivion_Rpc_ItemPlacement_Rotation"></a> Rotation
 

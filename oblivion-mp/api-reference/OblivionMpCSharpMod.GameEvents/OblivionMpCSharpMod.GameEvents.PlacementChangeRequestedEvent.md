@@ -81,4 +81,14 @@ public float Rotation
 
  [float](https://learn.microsoft.com/dotnet/api/system.single)
 
+### <a id="OblivionMpCSharpMod_GameEvents_PlacementChangeRequestedEvent_SimulatingNpcRefId"></a> SimulatingNpcRefId
+
+```csharp
+public uint SimulatingNpcRefId
+```
+
+#### Field Value
+
+ [uint](https://learn.microsoft.com/dotnet/api/system.uint32)
+
 

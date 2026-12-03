@@ -66,18 +66,6 @@ public static Value<ContainerTemplateMixin, bool> IsOwnedByMerchant { get; }
 
  Value<[ContainerTemplateMixin](../OblivionMP.SDK.Common.Archetypes.Mixins/OblivionMP.SDK.Common.Archetypes.Mixins.ContainerTemplateMixin.md), [bool](https://learn.microsoft.com/dotnet/api/system.boolean)\>
 
-### <a id="OblivionMP_SDK_Common_Archetypes_Mixins_ContainerTemplateMixin_Field_IsRollPending"></a> IsRollPending
-
-Names ContainerTemplateMixin.IsRollPending.
-
-```csharp
-public static Value<ContainerTemplateMixin, bool> IsRollPending { get; }
-```
-
-#### Property Value
-
- Value<[ContainerTemplateMixin](../OblivionMP.SDK.Common.Archetypes.Mixins/OblivionMP.SDK.Common.Archetypes.Mixins.ContainerTemplateMixin.md), [bool](https://learn.microsoft.com/dotnet/api/system.boolean)\>
-
 ### <a id="OblivionMP_SDK_Common_Archetypes_Mixins_ContainerTemplateMixin_Field_Items"></a> Items
 
 Names ContainerTemplateMixin's Items collection.

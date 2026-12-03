@@ -77,4 +77,16 @@ public float Rotation { readonly get; set; }
 
  [float](https://learn.microsoft.com/dotnet/api/system.single)
 
+### <a id="OblivionMP_SDK_Common_Events_PlacementChangeEvent_SimulatingNpc"></a> SimulatingNpc
+
+The npc whose own script moved it, as the game that simulates it names it. Null for a player's act and for a script that runs on no npc.
+
+```csharp
+public NpcLowProcess? SimulatingNpc { readonly get; set; }
+```
+
+#### Property Value
+
+ [NpcLowProcess](../OblivionMP.SDK.Common.Archetypes/OblivionMP.SDK.Common.Archetypes.NpcLowProcess.md)?
+
 

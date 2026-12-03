@@ -43,20 +43,20 @@ public int BarterGold { get; set; }
 
  [int](https://learn.microsoft.com/dotnet/api/system.int32)
 
-### <a id="OblivionMP_SDK_Serverside_Archetypes_ContainerTemplate_IsOwnedByMerchant"></a> IsOwnedByMerchant
+### <a id="OblivionMP_SDK_Serverside_Archetypes_ContainerTemplate_IsAwayFromOrigin"></a> IsAwayFromOrigin
 
 ```csharp
-public bool IsOwnedByMerchant { get; set; }
+public bool IsAwayFromOrigin { get; }
 ```
 
 #### Property Value
 
  [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
 
-### <a id="OblivionMP_SDK_Serverside_Archetypes_ContainerTemplate_IsRollPending"></a> IsRollPending
+### <a id="OblivionMP_SDK_Serverside_Archetypes_ContainerTemplate_IsOwnedByMerchant"></a> IsOwnedByMerchant
 
 ```csharp
-public bool IsRollPending { get; set; }
+public bool IsOwnedByMerchant { get; set; }
 ```
 
 #### Property Value
@@ -87,6 +87,16 @@ public int ItemsCount { get; }
 
 ```csharp
 public uint MerchantRefId { get; set; }
+```
+
+#### Property Value
+
+ [uint](https://learn.microsoft.com/dotnet/api/system.uint32)
+
+### <a id="OblivionMP_SDK_Serverside_Archetypes_ContainerTemplate_OriginalRefId"></a> OriginalRefId
+
+```csharp
+public uint OriginalRefId { get; set; }
 ```
 
 #### Property Value

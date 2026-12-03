@@ -47,6 +47,16 @@ public NetworkFormId BaseId { get; set; }
 
  NetworkFormId
 
+### <a id="OblivionMP_SDK_Serverside_Archetypes_Spawner_IsAwayFromOrigin"></a> IsAwayFromOrigin
+
+```csharp
+public bool IsAwayFromOrigin { get; }
+```
+
+#### Property Value
+
+ [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
+
 ### <a id="OblivionMP_SDK_Serverside_Archetypes_Spawner_IsValid"></a> IsValid
 
 ```csharp
@@ -76,6 +86,16 @@ public float LevelExperience { get; set; }
 #### Property Value
 
  [float](https://learn.microsoft.com/dotnet/api/system.single)
+
+### <a id="OblivionMP_SDK_Serverside_Archetypes_Spawner_OriginalRefId"></a> OriginalRefId
+
+```csharp
+public uint OriginalRefId { get; set; }
+```
+
+#### Property Value
+
+ [uint](https://learn.microsoft.com/dotnet/api/system.uint32)
 
 ### <a id="OblivionMP_SDK_Serverside_Archetypes_Spawner_ParentCellKind"></a> ParentCellKind
 
@@ -107,6 +127,16 @@ public int ParentCellY { get; set; }
 
  [int](https://learn.microsoft.com/dotnet/api/system.int32)
 
+### <a id="OblivionMP_SDK_Serverside_Archetypes_Spawner_Pitch"></a> Pitch
+
+```csharp
+public float Pitch { get; set; }
+```
+
+#### Property Value
+
+ [float](https://learn.microsoft.com/dotnet/api/system.single)
+
 ### <a id="OblivionMP_SDK_Serverside_Archetypes_Spawner_Position"></a> Position
 
 ```csharp
@@ -126,6 +156,16 @@ public uint RefId { get; set; }
 #### Property Value
 
  [uint](https://learn.microsoft.com/dotnet/api/system.uint32)
+
+### <a id="OblivionMP_SDK_Serverside_Archetypes_Spawner_Roll"></a> Roll
+
+```csharp
+public float Roll { get; set; }
+```
+
+#### Property Value
+
+ [float](https://learn.microsoft.com/dotnet/api/system.single)
 
 ### <a id="OblivionMP_SDK_Serverside_Archetypes_Spawner_Rotation"></a> Rotation
 

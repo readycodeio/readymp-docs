@@ -132,6 +132,10 @@ The kind of a record in the game files.
 
 Whom a magic effect reaches.
 
+ [MovementMode](../ReadyM.Relay.Common.Oblivion.ECS.Values/ReadyM.Relay.Common.Oblivion.ECS.Values.MovementMode.md)
+
+How a character's movement component moves it, with the engine's own values.
+
  [ParentCellKind](../ReadyM.Relay.Common.Oblivion.ECS.Values/ReadyM.Relay.Common.Oblivion.ECS.Values.ParentCellKind.md)
 
 Whether a cell is an interior or an exterior.

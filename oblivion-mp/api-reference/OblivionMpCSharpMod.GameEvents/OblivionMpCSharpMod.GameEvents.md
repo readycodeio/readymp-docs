@@ -30,6 +30,8 @@ description: 'The types in the OblivionMpCSharpMod.GameEvents namespace.'
 
  [ScriptVariablesChangeRequestedEvent](../OblivionMpCSharpMod.GameEvents/OblivionMpCSharpMod.GameEvents.ScriptVariablesChangeRequestedEvent.md)
 
+ [ScriptVariablesRefusedEvent](../OblivionMpCSharpMod.GameEvents/OblivionMpCSharpMod.GameEvents.ScriptVariablesRefusedEvent.md)
+
  [SequenceChangeRequestedEvent](../OblivionMpCSharpMod.GameEvents/OblivionMpCSharpMod.GameEvents.SequenceChangeRequestedEvent.md)
 
 

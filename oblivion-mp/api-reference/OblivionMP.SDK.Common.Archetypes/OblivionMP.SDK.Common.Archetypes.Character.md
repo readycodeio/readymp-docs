@@ -16,6 +16,7 @@ Assembly: OblivionMP.SDK.Common.dll
 [Include(typeof(LevelMixin), "")]
 [Include(typeof(Vitals), "")]
 [Include(typeof(Equipment), "")]
+[Include(typeof(CharacterMovement), "")]
 public readonly struct Character : IArchetype, IArchetypeQueryable, IEntityShape
 ```
 
@@ -578,6 +579,21 @@ public NativeString256 MeleeSequenceName { get; set; }
 
  NativeString256
 
+### <a id="OblivionMP_SDK_Common_Archetypes_Character_Mode"></a> Mode
+
+The movement mode on the owner's game. A copy on another game flies while this is
+**Flying** and falls back to the ground once it is not.
+A mod's write is given to the game as it is, on the game the mod runs in. The engine still leaves walking
+without a floor, falling on landing and swimming out of water on its next tick.
+
+```csharp
+public MovementMode Mode { get; set; }
+```
+
+#### Property Value
+
+ MovementMode
+
 ### <a id="OblivionMP_SDK_Common_Archetypes_Character_MontageName"></a> MontageName
 
 The name of the animation montage playing.
@@ -650,6 +666,18 @@ public int ParentCellY { get; set; }
 
  [int](https://learn.microsoft.com/dotnet/api/system.int32)
 
+### <a id="OblivionMP_SDK_Common_Archetypes_Character_Pitch"></a> Pitch
+
+The pitch, in degrees. Zero unless the entity rests tilted.
+
+```csharp
+public float Pitch { get; set; }
+```
+
+#### Property Value
+
+ [float](https://learn.microsoft.com/dotnet/api/system.single)
+
 ### <a id="OblivionMP_SDK_Common_Archetypes_Character_Position"></a> Position
 
 The position in the game's world space, in centimeters.
@@ -685,6 +713,18 @@ public bool RecoilingRequest { get; set; }
 #### Property Value
 
  [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
+
+### <a id="OblivionMP_SDK_Common_Archetypes_Character_Roll"></a> Roll
+
+The roll, in degrees. Zero unless the entity rests tilted.
+
+```csharp
+public float Roll { get; set; }
+```
+
+#### Property Value
+
+ [float](https://learn.microsoft.com/dotnet/api/system.single)
 
 ### <a id="OblivionMP_SDK_Common_Archetypes_Character_Rotation"></a> Rotation
 
