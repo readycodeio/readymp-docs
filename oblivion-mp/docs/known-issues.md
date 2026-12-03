@@ -6,6 +6,13 @@ sidebar_position: 3
 
 We are aware of the following issues in the current release, and we're working on fixing them. Anything not listed here, report on the [OblivionMP Discord](https://discord.gg/obmp).
 
+## To be fixed in a hotfix
+
+These came up in 1.3.0, and a 1.3.x hotfix will fix them.
+
+* Buying from an NPC does not work: the item you bought does not reach your inventory, and other players still see it in the merchant's stock.
+* Not every door locks at night. Some shop doors stay open, for example in the Market District.
+
 ## Gameplay
 
 * Dead NPCs' positions may reset to default after server restart.
@@ -14,7 +21,6 @@ We are aware of the following issues in the current release, and we're working o
 * After using the `Rebirth` command a player may become invisible to others.
 * Custom spells are not kept after a rebirth.
 * A bound weapon or bound armor conjured before a rebirth stays on the character permanently.
-* An NPC riding a horse may sit in the saddle in a T-pose. A player riding one is not affected.
 
 ## Saving
 
