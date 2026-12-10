@@ -157,7 +157,7 @@ const config: Config = {
         {
           type: 'docsVersionDropdown',
           versions: {
-            'current': { label: '1.3.0' },
+            'current': { label: '1.3.1' },
             '1.2.0': { label: '1.2.0' },
             '1.1.1': { label: '1.1.1' },
             '1.0.0': { label: '1.0.0' },
@@ -178,10 +178,16 @@ const config: Config = {
           position: 'right',
           docsPluginId: 'default',
         },
-        {
-          type: 'localeDropdown',
-          position: 'right',
-        },
+        // `docusaurus start` only ever compiles one locale, so in dev the other one has no routes and
+        // the dropdown can only take you to a 404 you cannot navigate back from: it computes the English
+        // link by stripping the current locale's baseUrl, which in dev is always `/`, so there is no
+        // `/zh-Hans` prefix for it to remove. Use `yarn start --locale zh-Hans` to work on translations.
+        ...(process.env.NODE_ENV === 'production'
+          ? [{
+              type: 'localeDropdown' as const,
+              position: 'right' as const,
+            }]
+          : []),
         {
           href: 'https://github.com/readycodeio',
           label: 'GitHub',
@@ -319,7 +325,7 @@ const config: Config = {
         lastVersion: 'current',
         versions: {
           current: {
-            label: '1.3.0',
+            label: '1.3.1',
             badge: true
           },
           '1.2.0': {
