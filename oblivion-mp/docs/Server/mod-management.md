@@ -78,6 +78,26 @@ If not, the [ReadyM Launcher](https://portal.ready.mp/pl/dashboard/launcher) wil
 
 To add a mod to your server, drop its folder into `mods/`. Clients fill in whatever they are missing when they connect.
 
+### .pak files {#pak-files}
+
+OblivionMP mods can ship game assets as paks, which the game loads at startup.
+
+A pak for Oblivion Remastered is three files under one name: `.pak`, `.ucas` and `.utoc`. Put all three in the mod's `client/` folder. Every mod on a server shares one pak folder in the game, so give the files a name no other mod will use: your mod's `uniqueId` works.
+
+A mod can be nothing but assets. It still needs a `manifest.json`, but with no code in it there is no SDK dependency to declare.
+
+```text title="Example mod folder structure with asset files"
+mods/
+└── MyAssets/
+    ├── manifest.json
+    └── client/
+        ├── MyAssets.pak
+        ├── MyAssets.ucas
+        └── MyAssets.utoc
+```
+
+On the player's machine, the Launcher creates `Content/Paks/~OblivionMp` in the Oblivion Remastered install folder, where the `~` is part of the folder name, and copies the server's `.pak`, `.ucas` and `.utoc` files into it before the game starts. Only those three extensions are copied, and the copy is flat: a pak in a subfolder of `client/` lands next to every other mod's, which is why the names have to be unique across the server. The folder is emptied first, so it only ever holds the current server's paks.
+
 ## Server-side mods {#server-side-mods}
 
 A server-side mod is a normal mod with a `server/` folder. It can keep its own data on entities, run services on the server tick, react to server events and answer messages from players. See [Your first mod](../Modding/Getting-started/your-first-mod.md) to build one.
