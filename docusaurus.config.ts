@@ -157,7 +157,7 @@ const config: Config = {
         {
           type: 'docsVersionDropdown',
           versions: {
-            'current': { label: '1.3.1' },
+            'current': { label: '1.3.2' },
             '1.2.0': { label: '1.2.0' },
             '1.1.1': { label: '1.1.1' },
             '1.0.0': { label: '1.0.0' },
@@ -325,7 +325,7 @@ const config: Config = {
         lastVersion: 'current',
         versions: {
           current: {
-            label: '1.3.1',
+            label: '1.3.2',
             badge: true
           },
           '1.2.0': {
