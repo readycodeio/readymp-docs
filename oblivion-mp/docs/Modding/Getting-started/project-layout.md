@@ -129,10 +129,11 @@ $serverContentFiles = @(
 }
 ```
 
-`uniqueId` has to be unique on the server, and dependency ids are matched exactly, case included. Every mod depends
-on `OblivionMP.SDK`. A mod that builds on another mod, such as [chat](../Optional-mods/chat.md), lists it here too;
-see [Using another mod](../Optional-mods/using-another-mod.md). [Mod management](../../Server/mod-management.md)
-covers every manifest field and how the server orders mods.
+`uniqueId` has to be unique on the server, and dependency ids are matched exactly, case included. Every mod with C#
+code in it depends on `OblivionMP.SDK`, which a mod of nothing but [asset paks](../../Server/mod-management.md#pak-files)
+does not. A mod that builds on another mod, such as [chat](../Optional-mods/chat.md), lists it here too; see [Using
+another mod](../Optional-mods/using-another-mod.md). [Mod management](../../Server/mod-management.md) covers every
+manifest field and how the server orders mods.
 
 ## Mods with one half
 

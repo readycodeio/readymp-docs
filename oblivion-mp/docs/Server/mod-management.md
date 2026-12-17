@@ -27,6 +27,8 @@ The server reads `manifest.json`, works out the load order, and then:
 
 Either half can be missing. A mod with only `client/` is a client mod, a mod with only `server/` never reaches players at all, and a mod with both is one unit in one folder.
 
+What the halves hold is up to you. A mod can carry C# assemblies, asset paks, or both, along with whatever config files and other content they need, as long as there is something in it for the server to hand out or to load.
+
 If you build with the official [OblivionMP mod template](https://github.com/readycodeio/oblivionmp-mod-template), its `MakeModFolder.ps1` script produces this structure for you.
 
 :::important
@@ -66,7 +68,7 @@ Every mod needs a `manifest.json` at the root of its folder. It is what makes th
 | `description` | string | **yes** | A short description of the mod. |
 | `dependencies` | array of objects | **yes** | Other mods yours needs to work. Each dependency names the `uniqueId` of the required mod and a `minimumVersion`. |
 
-Almost every mod depends on the SDK, whose `uniqueId` is `OblivionMP.SDK`. Set `minimumVersion` to the SDK version you built against.
+Every mod with C# code in it depends on the SDK, whose `uniqueId` is `OblivionMP.SDK`. Set `minimumVersion` to the SDK version you built against. A mod of nothing but asset paks has no code to build against, so it declares no dependency.
 
 The server resolves dependencies before loading anything, and uses them to work out load order: a mod is loaded after everything it depends on. A dependency that cannot be resolved, or a version older than your `minimumVersion`, is an error.
 
