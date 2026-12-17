@@ -94,7 +94,8 @@ The server reads `manifest.json`, loads `server/` itself and hands `client/` to 
 DLL goes in both. Anything in `client/` reaches every player, so secrets and server-only settings go in `server/`.
 
 Which files go where is listed in `ModFiles.ps1`. Add to it when your mod ships more, such as a [config
-file](mod-entry-and-config.md#config-files), a web page or a plugin file for the game:
+file](mod-entry-and-config.md#config-files), a web page, a plugin file for the game or [asset
+paks](../../Server/mod-management.md#pak-files):
 
 ```powershell title="ModFiles.ps1"
 # Copied from "Content" into client/ and server/.
